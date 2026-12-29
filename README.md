@@ -254,44 +254,22 @@ To be added.
 
 ### Broader D3 Team
 
-This work sits within the wider D3 inference-as-a-service effort. The team, alphabetically by surname:
+Shared multi-facility inference platform across multiple experiments: American Science Cloud (AmSC), BES/HEP/NP Scientific User Facility Infrastructure Partnership (SUF IP). Built with the AmSC Core team, in synergy with the US-CMS IP team.
 
-- Meghna Bhattacharya (Fermilab)
-- Paolo Calafiura (Lawrence Berkeley National Laboratory)
-- Giuseppe Cerati (Fermilab)
-- Sparshita Dey (Fermilab)
-- Vito Di Benedetto (Fermilab)
-- Pengfei Ding (Lawrence Berkeley National Laboratory)
-- Julien Esseiva (Lawrence Berkeley National Laboratory)
-- Xiangyang Ju (Lawrence Berkeley National Laboratory)
-- Dmitry Kondratyev (Purdue University)
-- Nicholas Schwarz (Argonne National Laboratory)
-- Steven Timm (Fermilab)
-- Nhan Tran (Fermilab)
-- Mike Wang (Fermilab)
+| Name | Institution |
+|---|---|
+| Meghna Bhattacharya | Fermilab |
+| Paolo Calafiura | Berkeley Lab |
+| Giuseppe Cerati | Fermilab |
+| Sparshita Dey | Fermilab |
+| Vito Di Benedetto | Fermilab |
+| Pengfei Ding | Berkeley Lab |
+| Julien Esseiva | Berkeley Lab |
+| Xiangyang Ju | Berkeley Lab |
+| Dmitry Kondratyev | Purdue |
+| Nicholas Schwarz | Argonne |
+| Steven Timm | Fermilab |
+| Nhan Tran | Fermilab |
+| Michael Wang | Fermilab |
 
----
-
-## Contacts and Team
-
-### ICARUS
-
-| Work | Team (alphabetical by surname) | Main contact currently |
-|---|---|---|
-| DNN ROI | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu | Sparshita Dey |
-| NuGraph2 | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey | Sparshita Dey |
-
-### SBND (Next)
-
-| Work | Team (alphabetical by surname) | Main contact currently |
-|---|---|---|
-| DNN ROI | Giuseppe Cerati, Sayan K Das, Sparshita Dey, John Plows | Sayan K Das |
-
-### Broader D3 Team
-
-Meghna Bhattacharya<sup>1</sup>, Paolo Calafiura<sup>2</sup>, Giuseppe Cerati<sup>1</sup>, Sparshita Dey<sup>1</sup>, Vito Di Benedetto<sup>1</sup>, Pengfei Ding<sup>2</sup>, Julien Esseiva<sup>2</sup>, Xiangyang Ju<sup>2</sup>, Dmitry Kondratyev<sup>3</sup>, Nhan Tran<sup>1</sup>, Steven Timm<sup>1</sup>, Mike Wang<sup>1</sup>, Nicholas Schwarz<sup>4</sup>
-
-1. Fermi National Accelerator Laboratory
-2. Lawrence Berkeley National Laboratory
-3. Purdue University
-4. Argonne National Laboratory
+SUF IP partner laboratories: Argonne, Berkeley Lab, Brookhaven, Fermilab, Jefferson Lab, Oak Ridge, SLAC.
