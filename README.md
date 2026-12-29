@@ -229,7 +229,7 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 
 | Status | Item |
 |---|---|
-| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; four DNN ROI Stage0 fcls and WireCell jsonnets, two DNN ROI grid XMLs, plane 0 model config, Triton launch script, DNN ROI analysis kit |
+| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; four DNN ROI Stage0 fcls and WireCell jsonnets, DNN ROI grid XMLs and submission scripts, plane 0 model config, Triton launch script, DNN ROI analysis kit |
 | ⏳ On MinIO | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
 | 🚧 Testing | Multi-slice and multi-batch path |
 | ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |

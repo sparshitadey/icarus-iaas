@@ -111,9 +111,14 @@ grep -Rni "error\|exception\|failed\|triton\|cannot\|file\|art::Exception" bad_l
 ```
 (See `docs/07` for what the common matches mean.)
 
-## DNN ROI XMLs (`dnnroi/`)
+## DNN ROI XMLs and Scripts (`dnnroi/`)
 
-- `dnnroi/eafsubmit_dnnroi.xml` -- Stage0 with the DNN ROI step on EAF (`stage0-dnnroi-tritoneaf.fcl`), 50 jobs, one file per job, FermiGrid.
-- `dnnroi/nerscsubmit_dnnroi.xml` -- same job on Perlmutter CPU nodes, calling the AmSC/NERSC endpoint (`stage0-dnnroi-tritonnersc.fcl`), 500 jobs, inputs read over XRootD.
+| File | What it does |
+|---|---|
+| `cpusubmit_dnnroi.xml` | CPU-only baseline: the unmodified `stage0_run2_wcdnn_icarus.fcl`, Torch inside the job, 50 jobs. It reuses the NERSC tarball on purpose: the plain fcl never calls Triton, so no GPU server is involved |
+| `eafsubmit_dnnroi.xml` | Stage0 with DNN ROI on EAF (`stage0-dnnroi-tritoneaf.fcl`), 500 jobs per wave |
+| `nerscsubmit_dnnroi.xml` | Same job on Perlmutter CPU nodes calling the AmSC/NERSC endpoint (`stage0-dnnroi-tritonnersc.fcl`), 500 jobs, inputs over XRootD |
+| `submit_waves.sh` | Submits a stage in timed waves (default 6 waves of 500 jobs, 30 minutes apart), each with its own input slice and `my_version` |
+| `summarise_triton_run.sh` | Quick client-side summary of a run from each job's `log.tar` (per-job CSV, time per event, calls, inference wait) |
 
-Set the `user` entity before use, run `project.py` from the directory that holds the input list, and keep the tarball name in step with the fcl (`..._tritoneaf`, `..._tritonnersc`). Do not combine `--site` and `--offsite` in `<jobsub>`. Submission notes: `docs/12_dnnroi_triton.md`.
+Set the `user` entity before use, run `project.py` from the directory that holds the input list, and keep the tarball name in step with the fcl. Do not combine `--site` and `--offsite` in `<jobsub>`. `submit_waves.sh -d` writes and checks the per-wave XMLs without submitting, which is a quick way to test a template first. Submission notes: `docs/12_dnnroi_triton.md`.

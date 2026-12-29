@@ -90,7 +90,7 @@ The extraction script and notebook for the grid logs are in `analysis/dnnroi/` (
 
 ## Grid Submission
 
-The XMLs are in `grid/dnnroi/`. Points that mattered in practice:
+The XMLs and the wave-submission and summary scripts are in `grid/dnnroi/` (`grid/README.md`). Points that mattered in practice:
 
 - Make the tarball with `make_tarball.sh` after `mrb i`, and rebuild it if the input list is part of what you changed.
 - Run `project.py` from the directory containing `inputfiles.list`.
