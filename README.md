@@ -30,7 +30,6 @@ This repository is a live technical handoff, not a frozen production manual. The
 - [Figures And Reference Slides](#figures-and-reference-slides)
 - [Detailed Work Log And Acknowledgements](#detailed-work-log-and-acknowledgements)
 - [Conventions](#conventions)
-- [Contacts and Team](#contacts-and-team)
 
 ---
 
@@ -151,7 +150,13 @@ Before starting from scratch, make sure the access pieces are in place. A surpri
 
 > ⚠️ **Access first, debugging second:** if a new user cannot see the RustFS model store, cannot view the Triton logs, cannot write to the right ICARUS area, or cannot obtain a token, fix that before chasing FHiCL or C++ errors.
 
-> 🧭 **People and channels:** for the general ICARUS IaaS workflow, useful contacts include Sparshita, Giuseppe, and Meghna. For Triton/EAF server-side information, Burt Holzman can help. New users should also join the FNAL Computing Slack; ask Giuseppe to add them if needed.
+> 🧭 **People and channels:**
+> - ICARUS DNN ROI: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu. Main contact currently: Sparshita Dey.
+> - ICARUS NuGraph2: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey. Main contact currently: Sparshita Dey.
+> - SBND DNN ROI (next): Giuseppe Cerati, Sayan K Das, Sparshita Dey, John Plows. Main contact currently: Sayan K Das.
+> - Triton/EAF server-side information: Burt Holzman.
+> - Broader D3 team (American Science Cloud, BES/HEP/NP SUF IP; built with the AmSC Core team, in synergy with the US-CMS IP team): Meghna Bhattacharya, Paolo Calafiura, Giuseppe Cerati, Sparshita Dey, Vito Di Benedetto, Pengfei Ding, Julien Esseiva, Xiangyang Ju, Dmitry Kondratyev, Nicholas Schwarz, Steven Timm, Nhan Tran and Michael Wang, from Fermilab, Berkeley Lab, Purdue and Argonne. SUF IP partner laboratories: Argonne, Berkeley Lab, Brookhaven, Fermilab, Jefferson Lab, Oak Ridge and SLAC.
+> - Slack: new users should join the FNAL Computing Slack; ask Giuseppe to add them if needed.
 
 For large rebuilds, use `icarusbuild02` rather than a GPVM where possible. The build node has more resources, so `mrb i -j20` is reasonable there; on a GPVM, use something smaller such as `mrb i -j4`.
 
@@ -235,41 +240,3 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 | ⏳ On RustFS | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
 | 🚧 Testing | Multi-slice and multi-batch path |
 | ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |
-
-
----
-
-## Contacts and Team
-
-### ICARUS
-
-| Work | Team (alphabetical) | Main contact |
-|---|---|---|
-| DNN ROI IaaS | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu | Sparshita Dey (currently) |
-| NuGraph2 (NG2) IaaS | Meghna Bhattacharya, Sparshita Dey | Sparshita Dey (currently) |
-
-### SBND
-
-To be added.
-
-### Broader D3 Team
-
-Shared multi-facility inference platform across multiple experiments: American Science Cloud (AmSC), BES/HEP/NP Scientific User Facility Infrastructure Partnership (SUF IP). Built with the AmSC Core team, in synergy with the US-CMS IP team.
-
-| Name | Institution |
-|---|---|
-| Meghna Bhattacharya | Fermilab |
-| Paolo Calafiura | Berkeley Lab |
-| Giuseppe Cerati | Fermilab |
-| Sparshita Dey | Fermilab |
-| Vito Di Benedetto | Fermilab |
-| Pengfei Ding | Berkeley Lab |
-| Julien Esseiva | Berkeley Lab |
-| Xiangyang Ju | Berkeley Lab |
-| Dmitry Kondratyev | Purdue |
-| Nicholas Schwarz | Argonne |
-| Steven Timm | Fermilab |
-| Nhan Tran | Fermilab |
-| Michael Wang | Fermilab |
-
-SUF IP partner laboratories: Argonne, Berkeley Lab, Brookhaven, Fermilab, Jefferson Lab, Oak Ridge, SLAC.
