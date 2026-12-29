@@ -45,6 +45,53 @@ setup larbatch v01_61_00
 
 The LArBatch version matters because this version of `project.py` handles the bearer-token workflow.
 
+## Submit From Native EL9 (icaruscode v10_24_00 and Later)
+
+The SL7 container steps above are for the older releases. For the DNN ROI work (icaruscode v10_24_00) the submission was done from a native EL9 GPVM shell, not inside the SL7 container. 🧭
+
+```bash
+# 1. LArBatch and project.py for EL9 (once per new shell)
+source /exp/$(id -ng)/data/users/vito/podman/setup_larbatch_el9.sh
+source /exp/sbnd/app/users/vito/products/setup_project_py_el9.sh
+
+# 2. Token
+htgettoken -a htvaultprod.fnal.gov -i icarus
+
+# 3. Experiment name must be set in the live shell (also fine in ~/.bashrc)
+export EXPERIMENT=icarus
+
+# 4. If the home quota is small, point the jobsub scratch areas elsewhere
+mkdir -p /tmp/${USER}_jobsub_tmp
+export TMPDIR=/tmp/${USER}_jobsub_tmp
+export XDG_CACHE_HOME=$TMPDIR
+export JSTMPDIR=$TMPDIR
+export JOBSUB_TMPDIR=$TMPDIR
+
+# 5. Build the code and make the tarball (from the dev area, after mrb i)
+mrb i -j20            # -j20 on icarusbuild02
+make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_tritoneaf.tar.gz
+
+# 6. Submit from the directory that holds the input file list
+cd <DIRECTORY_WITH_inputfiles.list>
+project.py --xml eafsubmit_dnnroi.xml --stage <STAGE> --submit
+project.py --xml eafsubmit_dnnroi.xml --stage <STAGE> --check
+```
+
+What to remember:
+
+| Point | Why |
+|---|---|
+| The setup scripts do not persist between sessions | Source both again in every fresh EL9 shell |
+| `EXPERIMENT=icarus` | Without it `project.py` and `jobsub` do not pick up the experiment |
+| Tarball in `/pnfs/icarus/resilient/` | The resilient tier is the right place for a tarball that many jobs fetch (about 290-300 MB for these builds) |
+| fcl in `srcs/icaruscode/fcl/reco/Stage0/data/` | An fcl outside the installed fcl area is not packaged in the tarball; the XML then refers to the bare file name |
+| Rebuild the tarball after `mrb i` | Jsonnet and fcl changes only reach the jobs through a new tarball |
+| `jobsub_rm --jobid <CLUSTER> -G icarus` | `-G icarus` is needed; the `--user` form was not accepted |
+| `--site=NERSC-Perlmutter-CPU` without `--offsite` | The two options are rejected together |
+| Check logs, not only `--check` | A failed inference call does not fail the job (`docs/13`) |
+
+> 💡 Start with one job (`numevents` small), unpack its `log.tar`, and only then raise the job count. The DNN ROI XMLs are in `grid/dnnroi/`.
+
 ## Submit, Check, Retry
 
 ```bash
@@ -93,6 +140,40 @@ cd log_unpack
 
 grep -Rni "error\|exception\|failed\|triton\|cannot\|file\|art::Exception" .
 ```
+
+## Back Up log.tar Files
+
+Job outputs and logs in `/pnfs/icarus/scratch/` are subject to the scratch cleanup policy and may be removed, so copy the `log.tar` files you need for analysis to persistent storage as soon as a run finishes. The DNN ROI analysis (`analysis/dnnroi/`) reads these files directly. 💾
+
+```bash
+# Where the run's logs are (the <logdir> of the XML) and where to keep them
+SRC=/pnfs/icarus/scratch/users/<USER>/dnnroi/<RELEASE>/<RUN_NAME>
+DST=/exp/icarus/data/users/<USER>/IaaS/dnnroi_logs/<RELEASE>/<RUN_NAME>
+mkdir -p $DST
+
+# Measure first: size of one log.tar, then the whole run
+ls -lh $(ls -d $SRC/*/ | head -1)log.tar
+du -sh $SRC
+
+# Copy only the logs, keeping the job sub-directory names
+cd $SRC
+for d in */; do
+  [ -f "$d/log.tar" ] && mkdir -p "$DST/$d" && cp -p "$d/log.tar" "$DST/$d/"
+done
+```
+
+Then run `iaas_extract.py` on the backed-up folder; its CSVs are small and are the files worth keeping next to the logs.
+
+How heavy is it? The size per job was not recorded in this repository, so measure one `log.tar` with the commands above and scale. The table is a guide to scaling only, with the per-job size as the unknown:
+
+| Item | Size | Note |
+|---|---|---|
+| Tarball (`icaruscode-<release>_<variant>.tar.gz`) | about 290-300 MB each | Seen for these builds; lives in `/pnfs/icarus/resilient/`, not in git |
+| One `log.tar` | measure with `ls -lh` | Holds `larStage0.out`, `larStage0.err`, the fcl and a few small files |
+| A run of N jobs | N x (one `log.tar`) | 50 jobs, 500 jobs and 3000 jobs scale linearly |
+| CSVs from `iaas_extract.py` | small | `jobs.csv`, `nodes.csv`, `calls.csv`, `fails.csv`; `calls.csv` grows with the number of inference calls (about 1,200 per 50-event job) |
+
+> ⚠️ Check the space on the destination (`df -h /exp/icarus/data/users/<USER>`) against N x (one `log.tar`) before copying a 3000-job run, and do not commit logs or tarballs to git (`.gitignore` already excludes tarballs).
 
 ## Dashboard Links
 
