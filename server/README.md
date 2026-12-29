@@ -1,6 +1,6 @@
 # Triton Server Reference
 
-> The server-side pieces: local launch scripts, grid launch mechanics, model-repository layout, and MinIO/EAF provenance.
+> The server-side pieces: local launch scripts, grid launch mechanics, model-repository layout, and model-store (RustFS) and EAF provenance.
 
 ---
 
@@ -12,7 +12,7 @@ either way.
 Files here:
 - `setup_tritonserver-nugraph-v0.sh` -- interactive local launch.
 - `setup_tritonserver-nugraph-v0_grid.sh` -- grid launch (finds a port, injects the URL).
-- `config_templates/config.pbtxt.template` -- **placeholder** (real config lives on MinIO; see below).
+- `config_templates/config.pbtxt.template` -- **placeholder** (real config lives in the RustFS model store; see below).
 
 ## The Two Launch Scripts (Real)
 
@@ -57,11 +57,11 @@ Triton expects a versioned dir per model with a `config.pbtxt`:
     └── 1/                     # version 1
         └── model.py           # python backend (NuGraph)  -- or model.pt for libtorch
 ```
-On EAF the bucket is MinIO: `triton-models/<model_name>` (<https://minio-eaf.fnal.gov/>).
+On EAF the models live in the RustFS (S3) model store, previously `triton-models/<model_name>` on MinIO, before the 28 Sep 2026 migration (check the bucket name in the console) (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>). Permission is needed to view, edit or upload.
 
-## Config.pbtxt & Model.py -- DEFERRED (on MinIO)
+## Config.pbtxt & Model.py -- DEFERRED (on RustFS)
 
-These live on MinIO, not in the local dev area, so they're not in the repo yet.
+These live in the RustFS model store, not in the local dev area, so they're not in the repo yet.
 `config_templates/config.pbtxt.template` is a **placeholder based on the WCT DNN ROI
 example** -- it is *not* NuGraph's real tensor spec. When you grab the real
 `config.pbtxt` (and the `model.py`, which is where the GPU-confirmation device prints

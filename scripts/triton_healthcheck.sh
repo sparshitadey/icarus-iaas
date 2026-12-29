@@ -3,7 +3,7 @@
 # Usage: ./triton_healthcheck.sh <model_name> [host:httpport]
 # Default host:port is localhost:8000 (local GPVM). For EAF the inference endpoint is
 # triton.fnal.gov:443, but health/metrics are usually inspected via the Landscape /
-# MinIO dashboards rather than curl. See docs/03, docs/06.
+# model-store dashboards rather than curl. See docs/03, docs/06.
 
 set -u
 MODEL="${1:?usage: triton_healthcheck.sh <model_name> [host:httpport]}"

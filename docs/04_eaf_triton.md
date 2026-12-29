@@ -14,8 +14,8 @@ Useful EAF docs: <https://eafdocs.fnal.gov/master/01_inference.html>
 ## Prerequisites (One-time)
 
 - **EAF account** -- request via Service Desk (approval took ~a few days for NuGraph).
-- **MinIO access** -- needed to see the model bucket and read server-side logs.
-  Check the model is present: <https://minio-eaf.fnal.gov/> ->
+- **RustFS (S3) access** -- permission is needed to see the model bucket (models moved from MinIO on 28 Sep 2026).
+  Check the model is present in the console: <https://s3-eaf.fnal.gov/rustfs/console/auth/login/> ->
   `triton-models/<model_name>` (NuGraph: `triton-models/nugraph2_icarus_mpvmprbnb`).
 - **The model must be uploaded + its `config.pbtxt` set up** on EAF. For NuGraph the
   model owner (Giuseppe) did this. **For another model you must arrange the same** -- the model
@@ -25,7 +25,7 @@ Useful EAF docs: <https://eafdocs.fnal.gov/master/01_inference.html>
 
 - Inference endpoint (what the fcl points at): `triton.fnal.gov:443`
 - Server-side logs (Landscape): <https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1>
-- Model bucket (MinIO): <https://minio-eaf.fnal.gov/>
+- Model bucket (RustFS console, view/edit/upload models): <https://s3-eaf.fnal.gov/rustfs/console/auth/login/>
 
 ## The FCLs
 
@@ -77,4 +77,4 @@ print and was removed.)
 ## Common EAF Failures
 
 See `docs/07`: Error 65 (server-side env), Error 1 (model attribute / stale env),
-MinIO timeouts, `evhtp ODDITY`, and scheduled-maintenance downtime.
+MinIO timeouts (seen before the migration to RustFS), `evhtp ODDITY`, and scheduled-maintenance downtime.

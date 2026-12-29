@@ -54,7 +54,7 @@ That's the whole list. If you've handled 1-8, you have adapted the workflow for 
 - The Triton **launch mechanism** (apptainer, the `setup_tritonserver-*.sh` pattern) -- `docs/03`.
 - The **EAF deployment** pattern and `triton.fnal.gov:443` endpoint -- `docs/04`.
 - **Grid submission** via `project.py` + an XML stage definition -- `docs/05`.
-- **Monitoring**: Prometheus/Grafana, Landscape, MinIO dashboards -- `docs/06`.
+- **Monitoring**: Prometheus/Grafana, Landscape, model-store (RustFS) dashboards -- `docs/06`.
 - The **stress-test methodology** and the metrics that matter (queue time, pending
   requests, per-inference compute time, success rate) -- `docs/06`.
 
@@ -113,7 +113,7 @@ Reference links (NuGraph):
 ### Phase 3 -- (B) Target Model via EAF (GPU)
 - [ ] Ask the model owner to upload the target model to the EAF `triton-models` bucket
       and fix its `config.pbtxt` -- `docs/04`.
-- [ ] Request EAF + MinIO access via Service Desk if you don't have it.
+- [ ] Request EAF + RustFS access via Service Desk if you don't have it.
 - [ ] Duplicate your fcls to `..._eaf.fcl`, point them at `triton.fnal.gov:443`.
 - [ ] **Done when:** a job runs against EAF with exit code 0 and the **server-side**
       dashboard (Landscape) shows it running on GPU.

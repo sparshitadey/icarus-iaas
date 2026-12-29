@@ -1,6 +1,6 @@
 # 01 -- Environment Setup
 
-> 🔐 **Before running setup commands:** complete the account and permission checklist in [`docs/00_before_you_start.md`](00_before_you_start.md). This includes Fermilab services, ICARUS permissions, EAF/MinIO access, dashboard access, and FNAL Computing Slack.
+> 🔐 **Before running setup commands:** complete the account and permission checklist in [`docs/00_before_you_start.md`](00_before_you_start.md). This includes Fermilab services, ICARUS permissions, EAF/RustFS access, dashboard access, and FNAL Computing Slack.
 
 ---
 
@@ -18,7 +18,7 @@ Do it once and you have a working dev area.
 
 ## 🔐 Required Access Before You Start
 
-Before trying to reproduce the workflow, confirm the access chain from Fermilab login through EAF/MinIO. The commands later in this document assume these pieces are already in place.
+Before trying to reproduce the workflow, confirm the access chain from Fermilab login through EAF/RustFS. The commands later in this document assume these pieces are already in place.
 
 | Access | Needed For | Where To Go / Who To Ask |
 |---|---|---|
@@ -29,7 +29,7 @@ Before trying to reproduce the workflow, confirm the access chain from Fermilab 
 | Bearer token / HTVault | Grid jobs and protected data access | `htgettoken -a htvaultprod.fnal.gov -i icarus` |
 | LArBatch / `project.py` | Submitting grid jobs from XML | [SBN project.py guide](https://sbnsoftware.github.io/sbndcode_wiki/Using_projectpy_for_grid_jobs.html) |
 | EAF access | Remote Triton inference on GPU infrastructure | [EAF IaaS documentation](https://eafdocs.fnal.gov/master/01_inference.html) |
-| MinIO access | Viewing or modifying Triton model repositories/configs | [MinIO login](https://minio-eaf.fnal.gov/login); request access via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) |
+| RustFS (S3) access | Permission is needed to view, edit or upload Triton model repositories/configs (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); request access via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) (the MinIO-era route; confirm it still applies) |
 | Triton logs / Landscape | Server-side model-load and request diagnostics | [Triton logs](https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1), [Landscape dashboard](https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1) |
 | FIFE batch dashboard | Grid job progress and held/failure states | [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&from=now-15m&to=now) |
 
@@ -42,22 +42,22 @@ Checklist for a new user:
 - [ ] User can read/write the appropriate `/pnfs/icarus/...` locations.
 - [ ] User can obtain an ICARUS bearer token.
 - [ ] User has EAF access if testing remote Triton inference.
-- [ ] User has requested MinIO access if they need to inspect, upload, or modify a model/config.
+- [ ] User has requested RustFS access if they need to inspect, upload, or modify a model/config.
 - [ ] User can view the Landscape Triton logs and FIFE dashboards.
 
-> 📝 **Model/config ownership:** if the model should already exist in MinIO but is missing, stale, or failing to load, check with the model owner or the EAF/Triton contact. For the NuGraph benchmark, Giuseppe handled the model/config upload and environment-side updates.
+> 📝 **Model/config ownership:** if the model should already exist in the RustFS model store but is missing, stale, or failing to load, check with the model owner or the EAF/Triton contact. For the NuGraph benchmark, Giuseppe handled the model/config upload and environment-side updates.
 
 ## 🧭 Contacts and Communication
 
 | Topic | Useful Contact / Channel | Notes |
 |---|---|---|
 | General ICARUS IaaS workflow | Sparshita, Giuseppe, Meghna | Good starting points for the NuGraph benchmark path, the grid/EAF workflow, and adaptation to other inference-heavy reconstruction tasks. |
-| NuGraph benchmark model/config | Giuseppe | Ask if the NuGraph model/config is missing, stale, or needs to be updated in MinIO. |
+| NuGraph benchmark model/config | Giuseppe | Ask if the NuGraph model/config is missing, stale, or needs to be updated in RustFS. |
 | Triton/EAF server-side information | Burt Holzman | Useful for server-side Triton behaviour, service configuration, model-load failures, and EAF-side diagnostics. |
 | FNAL Computing Slack | Ask Giuseppe to add the new user if needed | Useful for quick computing questions, EAF/Triton context, and finding the right service-side contact. |
 | ICARUS workspace/GPVM permissions | ICARUS computing/software contacts | Needed for ICARUS GPVM access and the `/exp/icarus/...` and `/pnfs/icarus/...` areas. |
 
-> ⚠️ **Ask early:** if a new user cannot access MinIO, Landscape/Triton logs, FIFE dashboards, or ICARUS workspaces, it is usually faster to resolve the permission path first than to debug around it.
+> ⚠️ **Ask early:** if a new user cannot access RustFS, Landscape/Triton logs, FIFE dashboards, or ICARUS workspaces, it is usually faster to resolve the permission path first than to debug around it.
 
 ## Logging In
 

@@ -40,7 +40,7 @@ Settings written for ICARUS: `DECON_MODULES` in `iaas_extract.py`, `N_MODULES` a
 - Client side: the `larStageN.out` / `TimeTracker` / `MemoryTracker` summaries in each
   job's output dir; unpack `log.tar` for the rest.
 - Server side: Triton `:8002/metrics` (via Grafana), and the Landscape Triton-logs and
-  MinIO dashboards for EAF.
+  model-store dashboards for EAF.
 
 ## Reminder on the "Edge Effect"
 

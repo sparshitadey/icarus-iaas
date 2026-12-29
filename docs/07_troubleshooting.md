@@ -92,7 +92,7 @@ model the missing classes may be different** -- read the error, it tells you whi
 The model *is* in the bucket but **failed to load on the server** -- so it's a
 **server-side environment** problem, not your client/URL.
 
-Diagnose: check the **server-side** logs (Landscape dashboard / MinIO), not just your
+Diagnose: check the **server-side** logs (Landscape dashboard / RustFS model store), not just your
 client log. For NuGraph the root cause was a python import failure in the model env:
 `ModuleNotFoundError: No module named 'pynvml.smi'`. The fix was to comment out the
 unused `pynvml` include in the model env (done by the server maintainers).
@@ -132,7 +132,7 @@ adjusted resources (`--check` then `--makeup`). Commands in `docs/05`.
 
 - **EAF maintenance / downtime**: EAF goes down for scheduled maintenance; jobs will
   fail wholesale during these windows. Confirm EAF is up before debugging your code.
-- **MinIO timeouts** (server log: `failed to poll model repository ... curlCode: 28,
+- **Model-store timeouts** (seen with MinIO, before the migration to RustFS on 28 Sep 2026; server log: `failed to poll model repository ... curlCode: 28,
   Timeout was reached`) and **`evhtp ODDITY`** HTTP-layer warnings in the client log
   indicate transient EAF/Triton instability, not a config error. Retry later.
 - **GPVM overload**: if a local run hangs, the GPVM may be saturated. Check with

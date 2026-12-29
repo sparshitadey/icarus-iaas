@@ -1,4 +1,4 @@
-# 11 -- Triton, EAF, and MinIO Cheatsheet
+# 11 -- Triton, EAF, and Model Store (RustFS) Cheatsheet
 
 > The service-side map: model locations, access requests, Triton logs, EAF documentation, and useful dashboards.
 
@@ -17,8 +17,8 @@ This is the short operational guide for the server-side pieces of IaaS.
 ## Useful Links
 
 - EAF IaaS documentation: <https://eafdocs.fnal.gov/master/01_inference.html>
-- MinIO model bucket: <https://minio-eaf.fnal.gov/login>
-- MinIO / EAF access request: <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
+- RustFS model store console (view, edit and upload models; permission needed): <https://s3-eaf.fnal.gov/rustfs/console/auth/login/>
+- Model store / EAF access request (the MinIO-era route; confirm it still applies): <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
 - Server-side Triton logs: <https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1>
 - Landscape monitoring dashboard: <https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1>
 
@@ -30,16 +30,18 @@ A new user will probably need:
 - ICARUS GPVM access and ICARUS workspace permissions.
 - Access to the relevant `/exp/icarus/...` and `/pnfs/icarus/...` areas.
 - EAF access for remote Triton inference.
-- MinIO access through the ServiceNow request above if they need to inspect, upload, or modify the model repository.
+- RustFS access through the request above if they need to inspect, upload, or modify the model repository.
 - Access to view the Landscape Triton logs and FIFE batch dashboards.
 
-## Getting MinIO / EAF Access
+## Getting RustFS / EAF Access
 
-MinIO access is needed when the user needs to inspect the model repository, confirm whether a model exists, upload a new model, or modify `config.pbtxt`. Start with the EAF IaaS documentation, then request access through ServiceNow:
+> 📝 **Migration:** the EAF model store moved from MinIO (`minio-eaf.fnal.gov`) to RustFS (S3) at `s3-eaf.fnal.gov` on 28 Sep 2026, as notified by the EAF contact. Older notes and logs may still say MinIO.
+
+RustFS access is needed when the user needs to inspect the model repository, confirm whether a model exists, upload a new model, or modify `config.pbtxt`. Start with the EAF IaaS documentation, then request access through ServiceNow:
 
 - EAF IaaS documentation: <https://eafdocs.fnal.gov/master/01_inference.html>
-- MinIO login: <https://minio-eaf.fnal.gov/login>
-- MinIO / EAF access request: <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
+- RustFS console login: <https://s3-eaf.fnal.gov/rustfs/console/auth/login/>
+- Model store / EAF access request (the MinIO-era route; confirm it still applies): <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
 
 Once access is granted, check:
 
@@ -59,7 +61,7 @@ New users should join the FNAL Computing Slack if they will be debugging EAF/Tri
 
 ## Model Location
 
-The model should eventually appear in MinIO under something like:
+The model should eventually appear in the RustFS model store under something like:
 
 ```text
 triton-models/<MODEL_NAME>/
@@ -71,7 +73,7 @@ For the NuGraph worked example:
 triton-models/nugraph2_icarus_mpvmprbnb/
 ```
 
-If the model exists but is not visible or not loading, check MinIO and the server-side logs. If the model has not been uploaded yet, ask the model owner or the EAF contact to upload it. For the NuGraph workflow, Giuseppe handled the model/config side; for Triton/EAF server-side behaviour and service-side diagnostics, Burt Holzman is a useful contact.
+If the model exists but is not visible or not loading, check the RustFS console and the server-side logs. If the model has not been uploaded yet, ask the model owner or the EAF contact to upload it. For the NuGraph workflow, Giuseppe handled the model/config side; for Triton/EAF server-side behaviour and service-side diagnostics, Burt Holzman is a useful contact.
 
 ## What Files Matter on the Server Side?
 
@@ -107,4 +109,4 @@ For EAF, the local health checks may not apply in the same way because the servi
 
 ## Common Failure Pattern
 
-If the client says `Unknown Model`, do not assume the fcl model name is wrong immediately. In the NuGraph case, this happened when the model existed in MinIO but failed to load on the server because of a Python environment issue. The useful diagnostic came from the server-side logs, not the local client log.
+If the client says `Unknown Model`, do not assume the fcl model name is wrong immediately. In the NuGraph case, this happened when the model existed in the model store but failed to load on the server because of a Python environment issue. The useful diagnostic came from the server-side logs, not the local client log.

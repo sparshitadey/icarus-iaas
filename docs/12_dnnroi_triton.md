@@ -85,7 +85,7 @@ grpcurl -insecure -proto grpc_service.proto -d '{"name": "dnnroi-icarus-plane0"}
 
 > ⚠️ **Plain `curl` will mislead you here:** a gRPC-only proxy answers HTTP health routes with `grpc-status: 2`.
 
-`{"ready": true}` means the model is loaded. An empty `{}` means the server does not currently have that model loaded; in one case this cleared after the server was restarted so it reloaded from MinIO. `-d` must precede the host, and `grpc_service.proto` plus `model_config.proto` must be passed or found, because the proxy does not offer reflection.
+`{"ready": true}` means the model is loaded. An empty `{}` means the server does not currently have that model loaded; in one case this cleared after the server was restarted so it reloaded from the model store (MinIO at the time). `-d` must precede the host, and `grpc_service.proto` plus `model_config.proto` must be passed or found, because the proxy does not offer reflection.
 
 ## Test One File
 

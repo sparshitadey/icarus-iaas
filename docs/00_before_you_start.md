@@ -1,6 +1,6 @@
 # Before You Get Started
 
-> ⚠️ **Start with access, not code.** Many failures in this workflow look like FHiCL, C++, Triton, or grid problems, but are actually missing permissions, expired tokens, missing MinIO access, or unavailable dashboard visibility. Confirm this checklist before debugging the reconstruction chain.
+> ⚠️ **Start with access, not code.** Many failures in this workflow look like FHiCL, C++, Triton, or grid problems, but are actually missing permissions, expired tokens, missing model-store (RustFS) access, or unavailable dashboard visibility. Confirm this checklist before debugging the reconstruction chain.
 
 ---
 
@@ -20,7 +20,7 @@
 | [ ] | HTVault / bearer-token setup | Protected data access and grid submission | `htgettoken -a htvaultprod.fnal.gov -i icarus` |
 | [ ] | LArBatch / `project.py` setup | Submitting and checking grid jobs | [SBN `project.py` guide](https://sbnsoftware.github.io/sbndcode_wiki/Using_projectpy_for_grid_jobs.html) |
 | [ ] | EAF access | Remote Triton inference on EAF GPU infrastructure | [EAF IaaS documentation](https://eafdocs.fnal.gov/master/01_inference.html) |
-| [ ] | MinIO access | Viewing, uploading, or modifying Triton model repositories and configs | [MinIO login](https://minio-eaf.fnal.gov/login), request via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) |
+| [ ] | RustFS (S3) access | Permission is needed to view, upload or modify Triton model repositories and configs (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); request via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) (the MinIO-era route; confirm it still applies) |
 | [ ] | Triton server-side log access | Diagnosing model-load failures, import errors, queueing, and server-side instability | [Triton logs](https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1) |
 | [ ] | FIFE / Landscape dashboard access | Monitoring job status, queueing, request rates, failures, and throughput | [Landscape dashboard](https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1), [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&from=now-15m&to=now) |
 | [ ] | FNAL Computing Slack | Fast debugging with people who know the grid, EAF, and Triton infrastructure | Ask Giuseppe to add the new user if needed |
@@ -32,7 +32,7 @@
 | Area | Who / Where | Notes |
 |---|---|---|
 | General ICARUS IaaS workflow | Sparshita, Giuseppe, Meghna | Useful for the NuGraph benchmark path, grid workflow, and generalising the pattern to other ML inference components |
-| NuGraph benchmark model/config | Giuseppe | Ask if the model/config is missing, stale, or needs to be uploaded/updated on MinIO |
+| NuGraph benchmark model/config | Giuseppe | Ask if the model/config is missing, stale, or needs to be uploaded/updated on RustFS |
 | Triton/EAF server-side information | Burt Holzman | Useful for model-load failures, server-side logs, EAF behaviour, and infrastructure-level questions |
 | FNAL Computing Slack | Ask Giuseppe to add new users if needed | Useful for EAF, Triton, grid, token, and dashboard debugging |
 
@@ -93,9 +93,9 @@ on `icarusbuild02`, assuming the node is healthy and the working area is set up 
 
 ---
 
-## MinIO And Triton Model Checks
+## Model Store (RustFS) And Triton Model Checks
 
-MinIO access is required if the user needs to inspect or modify the Triton model repository/config used by EAF.
+RustFS access is required if the user needs to inspect or modify the Triton model repository/config used by EAF.
 
 For the NuGraph2 benchmark, check whether the model exists under the relevant `triton-models/...` path, for example:
 
@@ -111,7 +111,7 @@ Check that the model repository contains the expected structure, including the m
 
 Ask for help before sinking time into local debugging if:
 
-- MinIO is inaccessible;
+- the RustFS model store is inaccessible;
 - the model is missing from the Triton model repository;
 - the model exists but server-side logs show import/environment failures;
 - the user cannot obtain an ICARUS bearer token;

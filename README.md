@@ -90,7 +90,7 @@ icarus-iaas/
 │   ├── 08_porting_a_new_model.md
 │   ├── 09_grep_cheatsheet.md
 │   ├── 10_job_submission_cheatsheet.md
-│   ├── 11_triton_eaf_minio_cheatsheet.md
+│   ├── 11_triton_eaf_model_store_cheatsheet.md
 │   ├── 12_dnnroi_triton.md
 │   └── 13_dnnroi_results.md
 ├── fcl/
@@ -110,7 +110,7 @@ icarus-iaas/
 
 | Document | Purpose |
 |---|---|
-| [`docs/00_before_you_start.md`](docs/00_before_you_start.md) | Account, permission, MinIO, EAF, Slack, and dashboard checklist before running anything |
+| [`docs/00_before_you_start.md`](docs/00_before_you_start.md) | Account, permission, model store (RustFS), EAF, Slack, and dashboard checklist before running anything |
 | [`docs/00_concepts.md`](docs/00_concepts.md) | IaaS, Triton, gRPC, and why inference belongs in the production infrastructure |
 | [`docs/01_environment_setup.md`](docs/01_environment_setup.md) | ICARUS account, GPVM/build-node, MRB, token, and disk-area setup |
 | [`docs/02_pipeline_overview.md`](docs/02_pipeline_overview.md) | Stage0 -> Stage1 -> NuGraph -> CAF workflow and where ML plugs in |
@@ -122,7 +122,7 @@ icarus-iaas/
 | [`docs/08_porting_a_new_model.md`](docs/08_porting_a_new_model.md) | General adaptation guide, with NuGraph and DNN ROI side by side |
 | [`docs/09_grep_cheatsheet.md`](docs/09_grep_cheatsheet.md) | Fast grep patterns for logs, FHiCL, and Triton output |
 | [`docs/10_job_submission_cheatsheet.md`](docs/10_job_submission_cheatsheet.md) | Compact `project.py` and `jobsub` command reference |
-| [`docs/11_triton_eaf_minio_cheatsheet.md`](docs/11_triton_eaf_minio_cheatsheet.md) | EAF, MinIO, Triton logs, model locations, and access notes |
+| [`docs/11_triton_eaf_model_store_cheatsheet.md`](docs/11_triton_eaf_model_store_cheatsheet.md) | EAF, RustFS model store, Triton logs, model locations, and access notes |
 | [`docs/12_dnnroi_triton.md`](docs/12_dnnroi_triton.md) | DNN ROI through Triton: jsonnet/fcl wiring, local, EAF and NERSC endpoints, grid submission, known failures |
 | [`docs/13_dnnroi_results.md`](docs/13_dnnroi_results.md) | DNN ROI scale-test results: CPU vs EAF vs NERSC, failed-call rates, where the time goes |
 
@@ -145,10 +145,10 @@ Before starting from scratch, make sure the access pieces are in place. A surpri
 | Bearer token / HTVault | Grid submission and protected data access | `htgettoken -a htvaultprod.fnal.gov -i icarus` |
 | LArBatch / `project.py` | Grid submission through XML workflows | [SBN project.py guide](https://sbnsoftware.github.io/sbndcode_wiki/Using_projectpy_for_grid_jobs.html) |
 | EAF access | Remote Triton inference on GPU infrastructure | [EAF IaaS documentation](https://eafdocs.fnal.gov/master/01_inference.html) |
-| MinIO access | Inspecting/uploading Triton model repositories and configs | [MinIO login](https://minio-eaf.fnal.gov/login), request via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) |
+| RustFS (S3) access | Permission is needed. Where Triton models and configs are viewed, edited and uploaded (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); access request route: [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) (the MinIO-era request; confirm it still applies with the EAF contact) |
 | Triton/FIFE dashboards | Monitoring jobs, queueing, requests, and server-side failures | [Triton logs](https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1), [Landscape dashboard](https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1), [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&from=now-15m&to=now) |
 
-> ⚠️ **Access first, debugging second:** if a new user cannot see MinIO, cannot view the Triton logs, cannot write to the right ICARUS area, or cannot obtain a token, fix that before chasing FHiCL or C++ errors.
+> ⚠️ **Access first, debugging second:** if a new user cannot see the RustFS model store, cannot view the Triton logs, cannot write to the right ICARUS area, or cannot obtain a token, fix that before chasing FHiCL or C++ errors.
 
 > 🧭 **People and channels:** for the general ICARUS IaaS workflow, useful contacts include Sparshita, Giuseppe, and Meghna. For Triton/EAF server-side information, Burt Holzman can help. New users should also join the FNAL Computing Slack; ask Giuseppe to add them if needed.
 
@@ -231,7 +231,7 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 | Status | Item |
 |---|---|
 | ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; four DNN ROI Stage0 fcls and WireCell jsonnets, DNN ROI grid XMLs and submission scripts, plane 0 model config, Triton launch script, DNN ROI analysis kit |
-| ⏳ On MinIO | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
+| ⏳ On RustFS | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
 | 🚧 Testing | Multi-slice and multi-batch path |
 | ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |
 
