@@ -1,13 +1,28 @@
 # Analysis and Scale-Test Plots
 
-> Placeholder area for notebooks that turn job logs and server metrics into timing, memory, throughput, and queueing plots.
+> Scripts and notebooks that turn job logs and server metrics into timing, memory, throughput, and queueing plots.
 
 ---
 
 Notebooks and helpers to turn job logs into the time / memory / throughput / queue
 plots used to characterise the server's behaviour (`docs/06`).
 
-## What Goes Here
+## DNN ROI Analysis Kit 🚧 (To Be Added)
+
+A cleaned-up kit for the DNN ROI scale tests (`docs/13`) is planned for this folder:
+
+- `iaas_extract.py` -- reads each grid job's `log.tar` and writes CSVs (including `fails.csv` for failed inference calls).
+- `iaas_analysis_v2.ipynb` -- builds the tables and plots from those CSVs.
+- `configs_template.txt` -- copy to `configs.txt` and list one run per line (path to the job directories).
+
+```bash
+python3 iaas_extract.py --config configs.txt --out /path/to/csvs
+IAAS_DATA=/path/to/csvs jupyter notebook iaas_analysis_v2.ipynb
+```
+
+Settings written for ICARUS: `DECON_MODULES` in `iaas_extract.py`, `N_MODULES` and `CALLS_PER_NODE` in the notebook (each marked `>>> EDIT`). Include a CPU-only run on the same input files, since the speed-up plots compare against it. If a run shows logs but zero DNN ROI steps, grep a `larStage0.out` for `Infer took`: the log format probably differs. Failed inference calls do not fail the job (it exits 0), so check `fails.csv`.
+
+## NuGraph Notebooks (Still to Come)
 
 - `notebooks/scale_plots.ipynb` -- **TODO: add the NuGraph plotting notebook.** Reads
   the per-job time/memory summaries and plots, for a CPU-vs-GPU event-count scan:
@@ -33,4 +48,4 @@ Filter to full-file multiples or merge inputs when interpreting plots (`docs/06`
 
 > The canonical NuGraph notebooks + data points live in the original working-area /
 > shared notebook. Drop copies here so the same plotting code can be reused for
-> any target-model scale test; CVN job outputs are one example.
+> any target-model scale test; the DNN ROI results in `docs/13` come from this kind of analysis.

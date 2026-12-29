@@ -1,6 +1,6 @@
 # ICARUS Inference as a Service Workflow
 
-> As ML methods move deeper into the reconstruction chain, inference is no longer a small downstream detail: it becomes part of the production infrastructure. This repository records the ICARUS IaaS workflow developed around NuGraph2, with the aim of making the same pattern reusable for CVN and other inference-heavy reconstruction tasks.
+> As ML methods move deeper into the reconstruction chain, inference is no longer a small downstream detail: it becomes part of the production infrastructure. This repository records the ICARUS IaaS workflow developed around NuGraph2, and the DNN ROI signal-processing network, with the aim of making the same pattern reusable for other inference-heavy reconstruction tasks.
 
 ![Status](https://img.shields.io/badge/status-work--in--progress-yellow)
 ![Experiment](https://img.shields.io/badge/experiment-ICARUS-blue)
@@ -10,7 +10,7 @@
 
 ## ⚠️ Work in Progress
 
-This repository is a live technical handoff, not a frozen production manual. The NuGraph2 benchmark path is documented from local validation through EAF/grid submission and stress testing, while multi-slice and multi-batch extensions are still being tested. Treat commands as reproducible starting points, then check the latest commits and `WORKLOG.md` before launching large jobs.
+This repository is a live technical handoff, not a frozen production manual. The NuGraph2 benchmark path is documented from local validation through EAF/grid submission and stress testing, while multi-slice and multi-batch extensions are still being tested. The DNN ROI path (local, EAF and NERSC) is documented in `docs/12` and `docs/13`. Treat commands as reproducible starting points, then check the latest commits and `WORKLOG.md` before launching large jobs.
 
 > 📝 **Reference-path note:** paths under `/exp/icarus/app/users/sdey2/...` are provenance locations from the original NuGraph2 setup. They are useful places to inspect the benchmark files, but they should not be used as writable output areas by a new user. Runnable templates use placeholders such as `<USER>`, `<DEV_AREA>`, and `&user;`.
 
@@ -37,7 +37,7 @@ This repository is a live technical handoff, not a frozen production manual. The
 
 This repository documents a reusable ICARUS workflow for deploying ML inference through Triton and the Elastic Analysis Facility (EAF). NuGraph2 is used as the benchmark implementation because it exercises the full chain: FHiCL configuration, Triton model access, EAF deployment, grid submission, diagnostics, and stress testing.
 
-The broader aim is not to build a NuGraph-only handoff. The aim is to separate the infrastructure that should be reusable from the model-specific pieces that change between algorithms. CVN is included as one concrete adaptation example; the same pattern should apply wherever ML-based inference becomes a bottleneck in ICARUS or related reconstruction workflows, including DNN ROI, NuGraph, CVN, and future models.
+The broader aim is not to build a NuGraph-only handoff. The aim is to separate the infrastructure that should be reusable from the model-specific pieces that change between algorithms. DNN ROI is the second concrete example, hosted inside WireCell rather than an art module; the same pattern should apply wherever ML-based inference becomes a bottleneck in ICARUS or related reconstruction workflows.
 
 ---
 
@@ -57,7 +57,7 @@ The core pattern is simple: keep the reconstruction job as the client, move the 
 |---|---|---|---|
 | **(a)** | Local Triton on a GPVM | Validate client/server wiring; CPU-only sanity test | ✅ Working |
 | **(b)** | Triton through EAF | GPU inference and grid-scale running | ✅ Working |
-| **(c)** | NERSC and/or American Science Cloud | Cross-facility scaling path | ⏳ Not started |
+| **(c)** | NERSC and/or American Science Cloud | Cross-facility scaling path | ✅ Working for DNN ROI; ⏳ not started for NuGraph |
 | **Next** | Multi-slice / multi-batch | Increase request concurrency and push towards saturation | 🚧 Testing |
 | **Next** | Stress testing | Map the stable-to-saturated transition | 🚧 In progress |
 
@@ -90,13 +90,15 @@ icarus-iaas/
 │   ├── 08_porting_a_new_model.md
 │   ├── 09_grep_cheatsheet.md
 │   ├── 10_job_submission_cheatsheet.md
-│   └── 11_triton_eaf_minio_cheatsheet.md
+│   ├── 11_triton_eaf_minio_cheatsheet.md
+│   ├── 12_dnnroi_triton.md
+│   └── 13_dnnroi_results.md
 ├── fcl/
 │   ├── nugraph/               <- real NuGraph benchmark FHiCL files
-│   └── cvn/                   <- concrete example adaptation area
-├── server/                    <- Triton launch scripts and model-repository notes
+│   └── dnnroi/                <- DNN ROI Stage0 FHiCL (local, EAF, NERSC)
+├── server/                    <- Triton launch scripts, model-repository notes, DNN ROI config
 ├── dictionaries/              <- ROOT dictionary changes for NuGraph products
-├── grid/                      <- project.py XML and log extraction helper
+├── grid/                      <- project.py XML, log extraction helper, DNN ROI XMLs
 ├── analysis/                  <- plotting/log-scan notebook placeholders
 └── scripts/                   <- small health-check helpers
 ```
@@ -116,10 +118,12 @@ icarus-iaas/
 | [`docs/05_grid_submission.md`](docs/05_grid_submission.md) | LArBatch/project.py grid submission workflow and log extraction |
 | [`docs/06_stress_testing.md`](docs/06_stress_testing.md) | Scaling tests, queueing behaviour, dashboard interpretation, and MicroBooNE comparison |
 | [`docs/07_troubleshooting.md`](docs/07_troubleshooting.md) | Error-code catalogue and high-value diagnostics |
-| [`docs/08_porting_a_new_model.md`](docs/08_porting_a_new_model.md) | General adaptation guide, with CVN as one concrete example |
+| [`docs/08_porting_a_new_model.md`](docs/08_porting_a_new_model.md) | General adaptation guide, with NuGraph and DNN ROI side by side |
 | [`docs/09_grep_cheatsheet.md`](docs/09_grep_cheatsheet.md) | Fast grep patterns for logs, FHiCL, and Triton output |
 | [`docs/10_job_submission_cheatsheet.md`](docs/10_job_submission_cheatsheet.md) | Compact `project.py` and `jobsub` command reference |
 | [`docs/11_triton_eaf_minio_cheatsheet.md`](docs/11_triton_eaf_minio_cheatsheet.md) | EAF, MinIO, Triton logs, model locations, and access notes |
+| [`docs/12_dnnroi_triton.md`](docs/12_dnnroi_triton.md) | DNN ROI through Triton: jsonnet/fcl wiring, local, EAF and NERSC endpoints, grid submission, known failures |
+| [`docs/13_dnnroi_results.md`](docs/13_dnnroi_results.md) | DNN ROI scale-test results: CPU vs EAF vs NERSC, failed-call rates, where the time goes |
 
 ---
 
@@ -158,6 +162,7 @@ For large rebuilds, use `icarusbuild02` rather than a GPVM where possible. The b
 | Understand the architecture | `docs/00_concepts.md` |
 | Build or re-enter the ICARUS dev area | `docs/01_environment_setup.md` |
 | Reproduce the NuGraph benchmark | `docs/01` -> `docs/03` -> `docs/04` with `fcl/nugraph/` |
+| Run DNN ROI through Triton | `docs/12` with `fcl/dnnroi/` and `grid/dnnroi/` |
 | Submit jobs through the grid | `docs/05_grid_submission.md` and `grid/` |
 | Diagnose failures | `docs/07_troubleshooting.md` plus `docs/09_grep_cheatsheet.md` |
 | Adapt the pattern to another model | `docs/08_porting_a_new_model.md` |
@@ -178,7 +183,7 @@ The model-specific part is deliberately small and visible:
 | Diagnostics | Same logs, metrics, dashboards | Expected products and failure signatures |
 | Dictionaries | Same method | The missing product classes differ by model |
 
-CVN is included as a concrete adaptation example, not as the only intended endpoint. The organising principle is broader: once inference becomes a production bottleneck, the same IaaS pattern can be tested, monitored, and scaled.
+NuGraph and DNN ROI are the two concrete examples, not the only intended endpoints. The organising principle is broader: once inference becomes a production bottleneck, the same IaaS pattern can be tested, monitored, and scaled.
 
 ---
 
@@ -214,7 +219,7 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 - Do **not** run large jobs in `/nashome`.
 - Main NuGraph benchmark platform: `icaruscode v10_06_00_01p01`, branch `feature/rtriozzi_cerati_NuGraph2_Filter`, qualifier `e26:prof`.
 - Triton model name for the benchmark: `nugraph2_icarus_mpvmprbnb`.
-- `TODO[CVN]` marks a concrete CVN adaptation point, not the whole purpose of the repository.
+- DNN ROI main platform: `icaruscode v10_24_00`, qualifier `e26:prof` (v10_20_09p01 hits a signal-processing bug, `docs/12`).
 - `grid/extractLogs.sh` refuses to run while `BASE` still says `CHANGEME`.
 
 ---
@@ -223,8 +228,8 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 
 | Status | Item |
 |---|---|
-| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper |
+| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; three DNN ROI Stage0 fcls, two DNN ROI grid XMLs, plane 0 model config |
 | ⏳ On MinIO | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
 | 🚧 Testing | Multi-slice and multi-batch path |
-| ⏳ To add | Plotting notebooks and large-scale log-scan notebooks |
+| ⏳ To add | DNN ROI jsonnets, analysis kit (`iaas_extract.py`, notebook), NuGraph module sources |
 

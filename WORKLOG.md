@@ -31,13 +31,15 @@ The goal is provenance, not polish. Use this file to understand why the reposito
 | Apr 18-22 | Re-writing fcls for multi-batch / multi-slice | In progress |
 | Apr 21 | Confirmed **files-per-job is not a concurrency knob** | Need multi-slice/multi-batch to create concurrent load (`docs/06`) |
 | May 31 | Paused IaaS meetings (DUNE collab meeting etc.); resuming | Next: test new batch-processing fcls |
+| Sep 27 - Oct 3 | DNN ROI IaaS scale tests: CPU, FermiGrid -> EAF, FermiGrid -> NERSC, Perlmutter -> NERSC (50 to 3000 jobs) | Per-call and per-event comparison, failed-call rates (`docs/13`) |
+| Oct 10 / Oct 17 | DNN ROI per-node GPU Triton on Perlmutter | First attempt failed (server crashed loading plane 1); re-run with a newer Triton image had 0 failed calls (`docs/13`) |
 
 ## Where Things Stand Now
 
 - ✅ (a) local Triton on GPVM, ✅ (b) Triton via EAF on GPU -- both reproducible.
 - 🔧 Multi-slice / multi-batch fcls + module work -- **code ready, testing in progress**
   (will be added to `fcl/` and the module references when validated).
-- ⏳ Stress test to actual saturation; then (c) NERSC / American Science Cloud (needs accounts).
+- ⏳ NuGraph stress test to actual saturation, and NuGraph at NERSC / American Science Cloud. DNN ROI already ran at NERSC (`docs/12`, `docs/13`).
 
 ## Coming Soon (to Be Added to This Repo)
 
