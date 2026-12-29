@@ -1,6 +1,6 @@
 # configs_template.txt -- copy to configs.txt and edit.
 # One run per line: <label> <glob of job directories>. Each job directory holds a log.tar.
-# Lines starting with '#' are ignored. Comment out runs you do not have.
+# Lines starting with # are ignored. If you have not run a configuration, comment out its line.
 # Reuse these labels where you can; the notebook knows their colours and names.
 #
 # label            glob of job directories
