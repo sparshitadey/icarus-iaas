@@ -75,7 +75,9 @@ The NuGraph2 Triton-via-EAF path has been demonstrated from small validation job
 icarus-iaas/
 ├── README.md                  <- orientation and contents
 ├── WORKLOG.md                 <- chronological record of what was tried
-├── FILES_TO_ADD.md            <- status of real artefacts and deferred pieces
+├── ongoing/                   <- working notes: files still to add, and follow-ups
+│   ├── FILES_TO_ADD.md
+│   └── TODO.md
 ├── assets/                    <- small documentation figures extracted from slides
 ├── docs/                      <- ordered technical guides
 │   ├── 00_before_you_start.md
@@ -92,7 +94,8 @@ icarus-iaas/
 │   ├── 10_job_submission_cheatsheet.md
 │   ├── 11_triton_eaf_model_store_cheatsheet.md
 │   ├── 12_dnnroi_triton.md
-│   └── 13_dnnroi_results.md
+│   ├── 13_dnnroi_results.md
+│   └── 14_transfer_time_opensearch.md
 ├── fcl/
 │   ├── nugraph/               <- real NuGraph benchmark FHiCL files
 │   └── dnnroi/                <- DNN ROI Stage0 FHiCL (local, EAF, NERSC)
@@ -125,6 +128,7 @@ icarus-iaas/
 | [`docs/11_triton_eaf_model_store_cheatsheet.md`](docs/11_triton_eaf_model_store_cheatsheet.md) | EAF, RustFS model store, Triton logs, model locations, and access notes |
 | [`docs/12_dnnroi_triton.md`](docs/12_dnnroi_triton.md) | DNN ROI through Triton: jsonnet/fcl wiring, local, EAF and NERSC endpoints, grid submission, known failures |
 | [`docs/13_dnnroi_results.md`](docs/13_dnnroi_results.md) | DNN ROI scale-test results: CPU vs EAF vs NERSC, failed-call rates, where the time goes |
+| [`docs/14_transfer_time_opensearch.md`](docs/14_transfer_time_opensearch.md) | Input transfer times from OpenSearch (fife-dh-*): the query template and how to export the data |
 
 ---
 
@@ -145,14 +149,14 @@ Before starting from scratch, make sure the access pieces are in place. A surpri
 | Bearer token / HTVault | Grid submission and protected data access | `htgettoken -a htvaultprod.fnal.gov -i icarus` |
 | LArBatch / `project.py` | Grid submission through XML workflows | [SBN project.py guide](https://sbnsoftware.github.io/sbndcode_wiki/Using_projectpy_for_grid_jobs.html) |
 | EAF access | Remote Triton inference on GPU infrastructure | [EAF IaaS documentation](https://eafdocs.fnal.gov/master/01_inference.html) |
-| RustFS (S3) access | Permission is needed. Where Triton models and configs are viewed, edited and uploaded (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); access request route: [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) (the MinIO-era request; confirm it still applies with the EAF contact) |
+| RustFS (S3) access | Permission is needed. Where Triton models and configs are viewed, edited and uploaded (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); access: message or email Burt Holzman; log in with your Fermilab SSO credentials |
 | Triton/FIFE dashboards | Monitoring jobs, queueing, requests, and server-side failures | [Triton logs](https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1), [Landscape dashboard](https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1), [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&from=now-15m&to=now) |
 
 > ⚠️ **Access first, debugging second:** if a new user cannot see the RustFS model store, cannot view the Triton logs, cannot write to the right ICARUS area, or cannot obtain a token, fix that before chasing FHiCL or C++ errors.
 
 > 🧭 **People and channels:**
-> - ICARUS DNN ROI: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu. Main contact currently: Sparshita Dey.
-> - ICARUS NuGraph2: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey. Main contact currently: Sparshita Dey.
+> - ICARUS DNN ROI: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Vito Di Benedetto, Turja Kundu. Main contact currently: Sparshita Dey.
+> - ICARUS NuGraph2: Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Vito Di Benedetto. Main contact currently: Sparshita Dey.
 > - SBND DNN ROI (next): Giuseppe Cerati, Sayan K Das, Sparshita Dey, John Plows. Main contact currently: Sayan K Das.
 > - Triton/EAF server-side information: Burt Holzman.
 > - Broader D3 team (American Science Cloud, BES/HEP/NP SUF IP; built with the AmSC Core team, in synergy with the US-CMS IP team): Meghna Bhattacharya, Paolo Calafiura, Giuseppe Cerati, Sparshita Dey, Vito Di Benedetto, Pengfei Ding, Julien Esseiva, Xiangyang Ju, Dmitry Kondratyev, Nicholas Schwarz, Steven Timm, Nhan Tran and Michael Wang, from Fermilab, Berkeley Lab, Purdue and Argonne. SUF IP partner laboratories: Argonne, Berkeley Lab, Brookhaven, Fermilab, Jefferson Lab, Oak Ridge and SLAC.
