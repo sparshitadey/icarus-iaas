@@ -1,12 +1,12 @@
 # 08 -- Porting a New Model
 
-> NuGraph2 is the benchmark implementation. CVN is one concrete adaptation example. The method is intended to be model-agnostic.
+> NuGraph2 is the benchmark implementation. DNN ROI is a second worked example that runs inside WireCell rather than an art module. The method is intended to be model-agnostic.
 
 ---
 
 NuGraph2 is used here as the worked benchmark because it exercises the complete IaaS chain: FHiCL configuration, Triton model access, EAF deployment, grid submission, diagnostics, and stress testing.
 
-CVN is included as a concrete example of how another ICARUS ML inference component could be adapted to the same infrastructure. The broader goal is to make the pattern portable wherever inference becomes a production bottleneck: keep the submission, monitoring, and diagnostic machinery; swap the model-specific contract.
+DNN ROI (`docs/12`) is the concrete example of how a second ICARUS ML inference component was moved onto the same infrastructure. The broader goal is to make the pattern portable wherever inference becomes a production bottleneck: keep the submission, monitoring, and diagnostic machinery; swap the model-specific contract.
 
 > ⚠️ **Adaptation Rule:** do not copy NuGraph labels blindly into a new model. Copy the method, then replace the producer labels, tensor names, product labels, model name, and dictionary entries with the target model's real contract.
 
@@ -29,25 +29,23 @@ reused unchanged.
 
 ---
 
-## What Is MODEL-SPECIFIC (Using CVN as the Example Target)
+## What Is MODEL-SPECIFIC (NuGraph and DNN ROI Side by Side)
 
-| # | Component | NuGraph reference | Example replacement for CVN | Lives in |
+| # | Component | NuGraph reference | DNN ROI equivalent | Lives in |
 |---|-----------|-------------------|----------------|----------|
-| 1 | **Triton model name** | `nugraph2_icarus_mpvmprbnb` | a CVN model name (ask whoever deploys it) | server bucket + your fcl |
-| 2 | **`config.pbtxt`** (server) | NuGraph input/output tensor names, shapes, dtypes | CVN's tensors (e.g. image dims, class scores) | `server/<model>/config.pbtxt` |
-| 3 | **`model.py` + weights** (server) | NuGraph checkpoint + forward() | CVN checkpoint + its forward()/preprocessing | `server/<model>/1/` (deployed by model owner) |
-| 4 | **Server-side python env** | needed `pynvml` workaround, `FeatureExtension` in `nugraph.util` | CVN's own deps must be in the env | server image / models-env |
-| 5 | **Inference module fcl** | `nugraph_icarus_triton*.fcl` sets the module + URL + model name | point the target-model module at the target model | `fcl/cvn/` |
-| 6 | **Top-level test fcl** | `testinference_slice_icarus_triton*.fcl` (#includes the above) | the target-model equivalent (CVN example) | `fcl/cvn/` |
-| 7 | **ROOT dictionary entries** | had to add `art::Assns<anab::FeatureVector<N>, recob::Hit>` etc. to `IcarusObj/classes_def.xml` + `classes.h` | whatever data products CVN writes (only if you hit Error 7) | `dictionaries/` + `srcs/.../IcarusObj/` |
-| 8 | **The inference module .cc** | porting `libtorch single-slice` -> `NuSonic multi-slice` | same port for the target model's module | `icaruscode` / `larrecodnn` |
+| 1 | **Triton model name** | `nugraph2_icarus_mpvmprbnb` | `dnnroi-icarus-plane0`, `dnnroi-icarus-plane1` | server bucket + your fcl |
+| 2 | **`config.pbtxt`** (server) | NuGraph input/output tensor names, shapes, dtypes | `INPUT__0` `[3,H,1024]` -> `OUTPUT__0` `[1,H,1024]`, `max_batch_size: 1` | `server/<model>/config.pbtxt` |
+| 3 | **`model.py` + weights** (server) | NuGraph checkpoint + forward() | TorchScript `model.pt` per plane (libtorch backend, no `model.py`) | `server/<model>/1/` (deployed by model owner) |
+| 4 | **Server-side python env** | needed `pynvml` workaround, `FeatureExtension` in `nugraph.util` | libtorch backend: the Triton image must be new enough for the PyTorch that saved the model | server image / models-env |
+| 5 | **Inference module fcl** | `nugraph_icarus_triton*.fcl` sets the module + URL + model name | WireCell `TritonService` in the jsonnet; fcl lists the WireCell plugins and jsonnet | `fcl/dnnroi/`, jsonnet in `ICARUSWireCell/icarus/` |
+| 6 | **Top-level test fcl** | `testinference_slice_icarus_triton*.fcl` (#includes the above) | the Stage0 fcl itself (`stage0-dnnroi-triton*.fcl`) | `fcl/dnnroi/` |
+| 7 | **ROOT dictionary entries** | had to add `art::Assns<anab::FeatureVector<N>, recob::Hit>` etc. to `IcarusObj/classes_def.xml` + `classes.h` | none needed so far (outputs are standard Stage0 products) | `dictionaries/` + `srcs/.../IcarusObj/` |
+| 8 | **The inference module .cc** | porting `libtorch single-slice` -> `NuSonic multi-slice` | none; the client is WireCell's `TritonService` (no new icaruscode module) | `icaruscode` / `larrecodnn` |
 
 That's the whole list. If you've handled 1-8, you have adapted the workflow for a new model.
 
 > The reference fcls are now real (`fcl/nugraph/`), so the field-by-field mapping for
-> items 1, 5, 6 is concrete -- see **`fcl/cvn/README.md`** for one per-knob NuGraph->CVN example
-> table (presets, `TritonConfig.modelName`, `serverURL` handling, loader/decoder labels,
-> single vs multi-slice). `dictionaries/` now holds the full real `classes_def.xml` for
+> items 1, 5, 6 is concrete -- see **`fcl/dnnroi/README.md`** and `docs/12` for the DNN ROI counterpart. `dictionaries/` now holds the full real `classes_def.xml` for
 > item 7, with the NuGraph additions marked `<!--New Add -->`.
 
 ## What Is INFRASTRUCTURE (Reuse As-is, Do NOT Reinvent)
@@ -75,7 +73,7 @@ and **(single-slice vs multi-slice)**:
 - We started from **libtorch, single slice** and reached **NuSonic, single slice** (stages a + b).
 - We want **NuSonic, multi slice**, which is needed to push enough concurrent
   requests to actually saturate the server.
-- For another model: find its equivalents of these modules. For CVN, this means finding the CVN libtorch/Sonic pieces if they already exist. If the target model already has a
+- For another model: find its equivalents of these modules. If the target model already has a
   Sonic/Triton module, you may be able to skip straight to the fcl-level work.
   If it only has a libtorch module, the .cc port is part of the job (item 8).
 
@@ -86,7 +84,7 @@ Reference links (NuGraph):
 
 ---
 
-## Step-by-step Adaptation Checklist (CVN Shown as the Worked Example)
+## Step-by-step Adaptation Checklist
 
 > Tick these in order. Each step has a "done when" so you know to move on.
 
@@ -106,9 +104,8 @@ Reference links (NuGraph):
 ### Phase 2 -- (a) Target Model via Local Triton on the GPVM (CPU)
 - [ ] Deploy / locate the target model in a Triton `model_repository` with a
       `config.pbtxt` -- `server/`. Get its **model name** and tensor spec.
-- [ ] For a CVN-style adaptation, create `fcl/cvn/cvn_icarus_triton.fcl` and a top-level
-      `testinference_..._cvn_triton.fcl` from the NuGraph templates; set the model
-      name + `localhost` URL.
+- [ ] Create the Triton fcl (and, for a WireCell-hosted model, the jsonnet) from the NuGraph or DNN ROI
+      templates; set the model name + `localhost` URL.
 - [ ] Spin up the local Triton server, run the client fcl.
 - [ ] **Done when:** the server log shows the target model `READY` and the metrics
       endpoint reports successful inference requests (`docs/03`, `docs/06`).
@@ -130,10 +127,10 @@ Reference links (NuGraph):
 - [ ] **Done when:** you can state whether the target model stays in the stable regime or hits
       saturation, with dashboard evidence.
 
-### Phase 5 -- (C) NERSC / ASC *(Future, Blocked on Accounts)*
+### Phase 5 -- (C) NERSC / AmSC *(Done for DNN ROI, Not Yet for NuGraph)*
 - [ ] Get NERSC / American Science Cloud accounts.
-- [ ] Re-point the server URL; the client fcls should otherwise be unchanged.
-- [ ] **Done when:** the same job runs against a non-EAF GPU endpoint.
+- [ ] Re-point the server URL (and set `use_ssl`/`ssl` to match the endpoint); the client should otherwise be unchanged. DNN ROI did this with a one-line jsonnet change per endpoint (`docs/12`).
+- [ ] **Done when:** the same job runs against a non-EAF GPU endpoint. Results for DNN ROI are in `docs/13`.
 
 ---
 
