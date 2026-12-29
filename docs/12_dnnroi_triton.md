@@ -31,11 +31,11 @@ The NERSC endpoint is the AmSC/NERSC route (the facility-level platform is AmSC;
 | Where | Client endpoint | Server-side view |
 |---|---|---|
 | Local GPVM | `localhost:8001` (gRPC), 8000 HTTP, 8002 metrics | `curl localhost:8002/metrics` |
-| EAF | `triton.fnal.gov:443`, TLS | EAF Grafana "Triton Inference Server" dashboard (the throughput panel below was added there); Triton logs on Landscape (links in the main README) |
-| AmSC/NERSC shared service | `triton-cluster-svc.ml4phys.com:443`, TLS | AmSC Grafana at `amsc-d3.ml4phys.com/grafana`: "Triton Inference Server" (per-pod request counts, success and failure) and the Envoy proxy dashboards (request rates and upstream timings at the proxy) |
+| EAF | `triton.fnal.gov:443`, TLS | [EAF Triton Inference Server dashboard](https://landscape.fnal.gov/monitor/d/wCbOi6D4k/triton-inference-server?orgId=1&var-namespace=triton) (the throughput panel below was added there) |
+| AmSC/NERSC shared service | `triton-cluster-svc.ml4phys.com:443`, TLS | [Triton Inference Server](https://amsc-d3.ml4phys.com/grafana/d/slEY4dsZk/triton-inference-server?orgId=1) (per-pod request counts, success and failure), [Triton Instance Diagnostics](https://amsc-d3.ml4phys.com/grafana/d/dfuwo27pm3gg0b/triton-instance-diagnostics?orgId=1&var-model=dnnroi-icarus-plane0) (per model), [Envoy proxy monitoring, gRPC](https://amsc-d3.ml4phys.com/grafana/d/beidja4ourr40f/envoy-proxy-monitoring-grpc?orgId=1&var-cluster=triton-inference-service) (request rates and upstream timings at the proxy) |
 | Perlmutter per-node | `localhost:8001` on the job's node | No dashboard; the wrapper saves the Triton `/metrics` page to a log every 60 s |
 
-Client-side job monitoring for every grid run is the FIFE batch dashboard (`https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&var-user=<USER>`). It shows jobs, not Triton: use it with the server dashboards above, not instead of them. The AmSC dashboards need AmSC access (`docs/00_before_you_start.md`).
+Client-side job monitoring for every grid run is the [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&var-user=<USER>). It shows jobs, not Triton: use it with the server dashboards above, not instead of them. Set the model variable on the Triton dashboards to the DNN ROI models (`dnnroi-icarus-plane0`, `dnnroi-icarus-plane1`). The AmSC dashboards need AmSC access (`docs/00_before_you_start.md`).
 
 ## Where the Files Go in the Dev Area
 
