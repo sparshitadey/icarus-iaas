@@ -30,6 +30,7 @@ This repository is a live technical handoff, not a frozen production manual. The
 - [Figures And Reference Slides](#figures-and-reference-slides)
 - [Detailed Work Log And Acknowledgements](#detailed-work-log-and-acknowledgements)
 - [Conventions](#conventions)
+- [Contacts and Team](#contacts-and-team)
 
 ---
 
@@ -268,3 +269,29 @@ This work sits within the wider D3 inference-as-a-service effort. The team, alph
 - Steven Timm (Fermilab)
 - Nhan Tran (Fermilab)
 - Mike Wang (Fermilab)
+
+---
+
+## Contacts and Team
+
+### ICARUS
+
+| Work | Team (alphabetical by surname) | Main contact currently |
+|---|---|---|
+| DNN ROI | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu | Sparshita Dey |
+| NuGraph2 | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey | Sparshita Dey |
+
+### SBND (Next)
+
+| Work | Team (alphabetical by surname) | Main contact currently |
+|---|---|---|
+| DNN ROI | Giuseppe Cerati, Sayan K Das, Sparshita Dey, John Plows | Sayan K Das |
+
+### Broader D3 Team
+
+Meghna Bhattacharya<sup>1</sup>, Paolo Calafiura<sup>2</sup>, Giuseppe Cerati<sup>1</sup>, Sparshita Dey<sup>1</sup>, Vito Di Benedetto<sup>1</sup>, Pengfei Ding<sup>2</sup>, Julien Esseiva<sup>2</sup>, Xiangyang Ju<sup>2</sup>, Dmitry Kondratyev<sup>3</sup>, Nhan Tran<sup>1</sup>, Steven Timm<sup>1</sup>, Mike Wang<sup>1</sup>, Nicholas Schwarz<sup>4</sup>
+
+1. Fermi National Accelerator Laboratory
+2. Lawrence Berkeley National Laboratory
+3. Purdue University
+4. Argonne National Laboratory
