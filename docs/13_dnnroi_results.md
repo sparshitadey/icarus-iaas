@@ -4,6 +4,8 @@
 
 ---
 
+> 📝 **Presentation:** [ICARUS DNN ROI IaaS presentation (SBN DocDB 49777)](https://sbn-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=49777). Treat it as a benchmark of which plots can be replicated with this kit; the analysis has been updated since (see `docs/13_dnnroi_results.md`).
+
 Uncertainties are bootstrap standard errors over jobs. Timing uses only "clean" steps, meaning every inference call in that DNN ROI step succeeded; failed calls are reported separately. The analysis scripts (`analysis/dnnroi/`) read each job's `log.tar` (see `analysis/README.md`).
 
 ## Configurations Tested

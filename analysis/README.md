@@ -9,6 +9,8 @@ plots used to characterise the server's behaviour (`docs/06`).
 
 ## DNN ROI Analysis Kit
 
+> 📝 **Presentation:** [ICARUS DNN ROI IaaS presentation (SBN DocDB 49777)](https://sbn-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=49777). Treat it as a benchmark of which plots can be replicated with this kit; the analysis has been updated since (see `docs/13_dnnroi_results.md`).
+
 The kit used for the DNN ROI scale tests (`docs/13`) is in `dnnroi/`:
 
 - `dnnroi/iaas_extract.py` -- reads each grid job's `log.tar` and writes CSVs (including `fails.csv` for failed inference calls).
