@@ -235,3 +235,36 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 | 🚧 Testing | Multi-slice and multi-batch path |
 | ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |
 
+
+---
+
+## Contacts and Team
+
+### ICARUS
+
+| Work | Team (alphabetical) | Main contact |
+|---|---|---|
+| DNN ROI IaaS | Meghna Bhattacharya, Giuseppe Cerati, Sparshita Dey, Turja Kundu | Sparshita Dey (currently) |
+| NuGraph2 (NG2) IaaS | Meghna Bhattacharya, Sparshita Dey | Sparshita Dey (currently) |
+
+### SBND
+
+To be added.
+
+### Broader D3 Team
+
+This work sits within the wider D3 inference-as-a-service effort. The team, alphabetically by surname:
+
+- Meghna Bhattacharya (Fermilab)
+- Paolo Calafiura (Lawrence Berkeley National Laboratory)
+- Giuseppe Cerati (Fermilab)
+- Sparshita Dey (Fermilab)
+- Vito Di Benedetto (Fermilab)
+- Pengfei Ding (Lawrence Berkeley National Laboratory)
+- Julien Esseiva (Lawrence Berkeley National Laboratory)
+- Xiangyang Ju (Lawrence Berkeley National Laboratory)
+- Dmitry Kondratyev (Purdue University)
+- Nicholas Schwarz (Argonne National Laboratory)
+- Steven Timm (Fermilab)
+- Nhan Tran (Fermilab)
+- Mike Wang (Fermilab)
