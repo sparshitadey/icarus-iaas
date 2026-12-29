@@ -1,0 +1,13 @@
+# configs_template.txt -- copy to configs.txt and edit.
+# One run per line: <label> <glob of job directories>. Each job directory holds a log.tar.
+# Lines starting with '#' are ignored. Comment out runs you do not have.
+# Reuse these labels where you can; the notebook knows their colours and names.
+#
+# label            glob of job directories
+cpu                /path/to/jobs/cpu_test/50/*
+fg_eaf             /path/to/jobs/eaf_test/50/*
+fg_nersc           /path/to/jobs/nersc_test_wan/50/*
+nersc_spin         /path/to/jobs/nersc_test/50_atnersc/*
+nersc_pernode      /path/to/jobs/nersc_pernode/50/*
+# fg_eaf_ramp      /path/to/jobs/eaf_test/3000/*
+# fg_nersc_ramp    /path/to/jobs/nersc_test_wan/3000/*

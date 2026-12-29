@@ -99,7 +99,8 @@ icarus-iaas/
 ├── server/                    <- Triton launch scripts, model-repository notes, DNN ROI config
 ├── dictionaries/              <- ROOT dictionary changes for NuGraph products
 ├── grid/                      <- project.py XML, log extraction helper, DNN ROI XMLs
-├── analysis/                  <- plotting/log-scan notebook placeholders
+├── wirecell/                  <- DNN ROI WireCell jsonnets (Triton variants)
+├── analysis/                  <- plotting/log-scan notebooks, DNN ROI extraction kit
 └── scripts/                   <- small health-check helpers
 ```
 
@@ -228,8 +229,8 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 
 | Status | Item |
 |---|---|
-| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; three DNN ROI Stage0 fcls, two DNN ROI grid XMLs, plane 0 model config |
+| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; four DNN ROI Stage0 fcls and WireCell jsonnets, two DNN ROI grid XMLs, plane 0 model config, Triton launch script, DNN ROI analysis kit |
 | ⏳ On MinIO | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
 | 🚧 Testing | Multi-slice and multi-batch path |
-| ⏳ To add | DNN ROI jsonnets, analysis kit (`iaas_extract.py`, notebook), NuGraph module sources |
+| ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |
 

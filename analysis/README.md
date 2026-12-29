@@ -7,13 +7,13 @@
 Notebooks and helpers to turn job logs into the time / memory / throughput / queue
 plots used to characterise the server's behaviour (`docs/06`).
 
-## DNN ROI Analysis Kit 🚧 (To Be Added)
+## DNN ROI Analysis Kit
 
-A cleaned-up kit for the DNN ROI scale tests (`docs/13`) is planned for this folder:
+The kit used for the DNN ROI scale tests (`docs/13`) is in `dnnroi/`:
 
-- `iaas_extract.py` -- reads each grid job's `log.tar` and writes CSVs (including `fails.csv` for failed inference calls).
-- `iaas_analysis_v2.ipynb` -- builds the tables and plots from those CSVs.
-- `configs_template.txt` -- copy to `configs.txt` and list one run per line (path to the job directories).
+- `dnnroi/iaas_extract.py` -- reads each grid job's `log.tar` and writes CSVs (including `fails.csv` for failed inference calls).
+- `dnnroi/iaas_analysis_v2.ipynb` -- builds the tables and plots from those CSVs.
+- `dnnroi/configs_template.txt` -- copy to `configs.txt` and list one run per line (path to the job directories).
 
 ```bash
 python3 iaas_extract.py --config configs.txt --out /path/to/csvs

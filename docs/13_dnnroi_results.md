@@ -4,7 +4,7 @@
 
 ---
 
-Uncertainties are bootstrap standard errors over jobs. Timing uses only "clean" steps, meaning every inference call in that DNN ROI step succeeded; failed calls are reported separately. The analysis scripts read each job's `log.tar` (see `analysis/README.md`).
+Uncertainties are bootstrap standard errors over jobs. Timing uses only "clean" steps, meaning every inference call in that DNN ROI step succeeded; failed calls are reported separately. The analysis scripts (`analysis/dnnroi/`) read each job's `log.tar` (see `analysis/README.md`).
 
 ## Configurations Tested
 
