@@ -1,0 +1,49 @@
+#include "stage0_run2_wcdnn_icarus.fcl"
+
+physics.producers.decon2droiEE.wcls_main.plugins: [
+               "WireCellGen",
+               "WireCellSigProc",
+               "WireCellRoot",
+               "WireCellPgraph",
+               "WireCellLarsoft",
+               "WireCellHio",
+               "WireCellPytorch",
+               "WireCellTriton"
+            ]
+physics.producers.decon2droiEE.wcls_main.configs: ["pgrapher/experiment/icarus/wcls-decode-to-sig-twofaced-dnnroi-tritonnersc.jsonnet"]
+
+physics.producers.decon2droiEW.wcls_main.plugins: [
+               "WireCellGen",
+               "WireCellSigProc",
+               "WireCellRoot",
+               "WireCellPgraph",
+               "WireCellLarsoft",
+               "WireCellHio",
+               "WireCellPytorch",
+               "WireCellTriton"
+            ]
+physics.producers.decon2droiEW.wcls_main.configs: ["pgrapher/experiment/icarus/wcls-decode-to-sig-twofaced-dnnroi-tritonnersc.jsonnet"]
+
+physics.producers.decon2droiWE.wcls_main.plugins: [
+               "WireCellGen",
+               "WireCellSigProc",
+               "WireCellRoot",
+               "WireCellPgraph",
+               "WireCellLarsoft",
+               "WireCellHio",
+               "WireCellPytorch",
+               "WireCellTriton"
+            ]
+physics.producers.decon2droiWE.wcls_main.configs: ["pgrapher/experiment/icarus/wcls-decode-to-sig-twofaced-dnnroi-tritonnersc.jsonnet"]
+
+physics.producers.decon2droiWW.wcls_main.plugins: [
+               "WireCellGen",
+               "WireCellSigProc",
+               "WireCellRoot",
+               "WireCellPgraph",
+               "WireCellLarsoft",
+               "WireCellHio",
+               "WireCellPytorch",
+               "WireCellTriton"
+            ]
+physics.producers.decon2droiWW.wcls_main.configs: ["pgrapher/experiment/icarus/wcls-decode-to-sig-twofaced-dnnroi-tritonnersc.jsonnet"]

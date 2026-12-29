@@ -39,9 +39,13 @@ It expects `$FCL` (or `$1`) = the fcl to inject the URL into.
 
 > For another model: copy whichever script you need, point it at the target
 > container/model-repository, and change the producer names in the `serverURL`
-> injection lines (`NuGraphCryoE/W` -> the target model's module labels). CVN would
-> use something like `setup_tritonserver-cvn-v0.sh`, but the port-finding and
-> apptainer mechanics stay identical.
+> injection lines (`NuGraphCryoE/W` -> the target model's module labels). the port-finding and
+> apptainer mechanics stay identical. The DNN ROI server is launched differently (`apptainer run`
+> with a models directory); see `docs/12_dnnroi_triton.md`.
+
+## DNN ROI Config
+
+`dnnroi/dnnroi-icarus-plane0/config.pbtxt` is the Triton config for the plane 0 DNN ROI network (libtorch backend, `max_batch_size: 1`). Launch and readiness checks are in `docs/12_dnnroi_triton.md`.
 
 ## Model_repository Layout
 

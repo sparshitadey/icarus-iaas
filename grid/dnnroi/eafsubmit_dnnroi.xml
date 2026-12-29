@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+
+<!-- DNN ROI Stage0 on the grid, Triton client -> EAF (triton.fnal.gov:443).
+     Set &user; before use. Run project.py from the directory that holds
+     inputfiles.list. The tarball must contain the fcl and jsonnet (docs/12). -->
+
+<!DOCTYPE project [
+<!ENTITY release "v10_24_00">
+<!ENTITY releasetag "e26:prof">
+<!ENTITY user "CHANGEME">
+<!ENTITY name "dnnroi_eaf_test">
+<!ENTITY file_type "data">
+<!ENTITY run_type "physics">
+<!ENTITY my_version "v1">
+]>
+
+<project name="&name;">
+
+<group>icarus</group>
+
+<os>SL7</os>
+<numevents>2000</numevents>
+
+<resource>DEDICATED,OPPORTUNISTIC</resource>
+
+<larsoft>
+<tag>&release;</tag>
+<qual>&releasetag;</qual>
+<local>/pnfs/icarus/resilient/users/&user;/tarballs/icaruscode-&release;_tritoneaf.tar.gz</local>
+</larsoft>
+
+<stage name="dnn_roi_eaf_test">
+<inputlist>inputfiles.list</inputlist>
+<fcl>
+      stage0-dnnroi-tritoneaf.fcl
+</fcl>
+<outdir>/pnfs/icarus/scratch/users/&user;/dnnroi/&release;/eaf_test_&my_version;/50</outdir>
+<logdir>/pnfs/icarus/scratch/users/&user;/dnnroi/&release;/eaf_test_&my_version;/50</logdir>
+<workdir>/pnfs/icarus/resilient/users/&user;/dnnroi/workdirs/eaf_test</workdir>
+<numjobs>50</numjobs>
+<maxfilesperjob>1</maxfilesperjob>
+<datatier>generated</datatier>
+<memory>8000</memory>
+<jobsub> --expected-lifetime=2h --generate-email-summary -l +SingularityImage=\"/cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7:latest\" --append_condor_requirements='(TARGET.HAS_SINGULARITY=?=true)' </jobsub>
+<disk>13GB</disk>
+</stage>
+
+<filetype>&file_type;</filetype>
+<runtype>&run_type;</runtype>
+
+</project>

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+
+<!-- DNN ROI Stage0 on the grid, Triton client at NERSC (Perlmutter CPU) ->
+     triton-cluster-svc.ml4phys.com:443 (AmSC/NERSC endpoint).
+     Set &user; before use. Do not combine the site and offsite options in <jobsub>:
+     jobsub_submit rejects the pair. Input files are read over XRootD. -->
+
+<!DOCTYPE project [
+<!ENTITY release "v10_24_00">
+<!ENTITY releasetag "e26:prof">
+<!ENTITY user "CHANGEME">
+<!ENTITY name "dnnroi_nersc_test">
+<!ENTITY file_type "data">
+<!ENTITY run_type "physics">
+<!ENTITY my_version "v1">
+]>
+
+<project name="&name;">
+
+<group>icarus</group>
+
+<os>SL7</os>
+<numevents>2000</numevents>
+
+<resource>OFFSITE</resource>
+
+<larsoft>
+<tag>&release;</tag>
+<qual>&releasetag;</qual>
+<local>/pnfs/icarus/resilient/users/&user;/tarballs/icaruscode-&release;_tritonnersc.tar.gz</local>
+</larsoft>
+
+<stage name="dnn_roi_nersc_test">
+<inputlist>inputfiles_xrootd.list</inputlist>
+<fcl>
+      stage0-dnnroi-tritonnersc.fcl
+</fcl>
+<outdir>/pnfs/icarus/scratch/users/&user;/dnnroi/&release;/nersc_test_&my_version;/500_atnersc</outdir>
+<logdir>/pnfs/icarus/scratch/users/&user;/dnnroi/&release;/nersc_test_&my_version;/500_atnersc</logdir>
+<workdir>/pnfs/icarus/resilient/users/&user;/dnnroi/workdirs/nersc_test_&my_version;/500_atnersc</workdir>
+<numjobs>500</numjobs>
+<maxfilesperjob>1</maxfilesperjob>
+<datatier>generated</datatier>
+<memory>5000</memory>
+<jobsub> --OS=SL7 --site=NERSC-Perlmutter-CPU --expected-lifetime=10h --generate-email-summary </jobsub>
+<disk>13GB</disk>
+</stage>
+
+<filetype>&file_type;</filetype>
+<runtype>&run_type;</runtype>
+
+</project>

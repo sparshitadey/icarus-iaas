@@ -8,7 +8,7 @@ Real, working grid workflow for running NuGraph inference (via EAF) on the grid 
 LArBatch / `project.py`. The same pattern applies to other ML inference stages -- only the fcl and the
 model-specific bits change.
 
-Files here:
+Files here (DNN ROI XMLs are in `dnnroi/`, see below):
 - `testsubmit.xml` -- the real submission XML, with user-specific folders replaced by
   the `&user;` entity (set it before running, see below).
 - `extractLogs.sh` -- pull + unpack `log.tar` from a list of jobs for failure analysis.
@@ -110,3 +110,10 @@ Outputs (in `$PWD`): `bad_logs/<job>/...`, plus `missing_logs.txt` and
 grep -Rni "error\|exception\|failed\|triton\|cannot\|file\|art::Exception" bad_logs/
 ```
 (See `docs/07` for what the common matches mean.)
+
+## DNN ROI XMLs (`dnnroi/`)
+
+- `dnnroi/eafsubmit_dnnroi.xml` -- Stage0 with the DNN ROI step on EAF (`stage0-dnnroi-tritoneaf.fcl`), 50 jobs, one file per job, FermiGrid.
+- `dnnroi/nerscsubmit_dnnroi.xml` -- same job on Perlmutter CPU nodes, calling the AmSC/NERSC endpoint (`stage0-dnnroi-tritonnersc.fcl`), 500 jobs, inputs read over XRootD.
+
+Set the `user` entity before use, run `project.py` from the directory that holds the input list, and keep the tarball name in step with the fcl (`..._tritoneaf`, `..._tritonnersc`). Do not combine `--site` and `--offsite` in `<jobsub>`. Submission notes: `docs/12_dnnroi_triton.md`.
