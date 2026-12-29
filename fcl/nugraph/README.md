@@ -71,4 +71,4 @@ NCC slices, and add `NCCSlices* -> NGMultiSlice* -> ngfilteredhits*` into `reco`
 | multi-slice loader | `ICARUSNuGraphMultiLoader` |
 | multi-slice module | `ICARUSNuGraphInference` |
 
-For another model, find the equivalents of these and change only them. `../cvn/README.md` shows CVN as one concrete adaptation example; `docs/08` gives the general recipe.
+For another model, find the equivalents of these and change only them. `../dnnroi/` is a second worked example (a WireCell-hosted model); `docs/08` gives the general recipe.

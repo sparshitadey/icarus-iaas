@@ -81,6 +81,6 @@ killall -9 /cvmfs/oasis.opensciencegrid.org/mis/apptainer/1.3.2/x86_64/libexec/a
 lar -c <your>.fcl --debug-config=full.fcl     # dumps the fully-resolved config
 ```
 
-> **For another target model:** make model-specific copies of the launch script and the two fcls. For CVN, use the `fcl/cvn/` examples (model name +
-> tensor names change; the server-launch mechanics don't). See `fcl/cvn/` and
+> **For another target model:** make model-specific copies of the launch script and the two fcls. For DNN ROI, use the `fcl/dnnroi/` examples (model name +
+> tensor names change; the server-launch mechanics don't). See `fcl/dnnroi/`, `docs/12_dnnroi_triton.md` and
 > `server/`.

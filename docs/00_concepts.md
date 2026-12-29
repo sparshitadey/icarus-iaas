@@ -74,5 +74,5 @@ In that implementation, the Triton client (`ITensorForward`):
 
 Reported result: **~65× faster** inference on an A100 (EAF) vs CPU, giving a 2-3×
 overall workflow speedup (because DNN ROI was ~⅔ of total processing time). This is
-the same pattern you're applying to NuGraph and CVN, just a different model and
+the same pattern you're applying to NuGraph and DNN ROI, just a different model and
 client integration.

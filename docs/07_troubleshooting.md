@@ -5,7 +5,7 @@
 ---
 
 Indexed by what you'll actually see. Every entry here was hit and solved during the
-NuGraph work; the same failures can recur for CVN or any other target model because they're mostly
+NuGraph work; the same failures can recur for DNN ROI or any other target model because they're mostly
 environment/wiring issues, not model issues.
 
 ---

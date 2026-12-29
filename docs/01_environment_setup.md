@@ -13,7 +13,7 @@
 
 ---
 
-Everything here is **infrastructure** -- identical for NuGraph, CVN, or any model.
+Everything here is **infrastructure** -- identical for NuGraph, DNN ROI, or any model.
 Do it once and you have a working dev area.
 
 ## 🔐 Required Access Before You Start
@@ -134,7 +134,7 @@ mrbslp
 
 > **For another ML stage:** the only thing that changes here is *which branch* you check out -- find
 > the branch that has the target model integrated in the ICARUS chain (ask the ML reco group), and
-> use a matching tag/qualifier. CVN is one example; the MRB mechanics are identical.
+> use a matching tag/qualifier. The MRB mechanics are identical for every model.
 
 ## Re-entering an Existing Dev Area (Subsequent Sessions)
 

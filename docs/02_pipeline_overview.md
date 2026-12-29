@@ -26,7 +26,7 @@
   Pandora, SPINE, BDTs for vertex / track-shower). Each is a candidate for IaaS;
   each is a place inference becomes the bottleneck.
 
-## What NuGraph2 Is (So You Can Find CVN's Analogue)
+## What NuGraph2 Is (So You Can Find the Analogue for Another Model)
 
 NuGraph2 is a Graph Neural Network for low-level reconstruction of neutrino
 interactions in a LArTPC. It enhances Pandora and outputs:

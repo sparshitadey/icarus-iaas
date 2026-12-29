@@ -19,7 +19,7 @@ Useful EAF docs: <https://eafdocs.fnal.gov/master/01_inference.html>
   `triton-models/<model_name>` (NuGraph: `triton-models/nugraph2_icarus_mpvmprbnb`).
 - **The model must be uploaded + its `config.pbtxt` set up** on EAF. For NuGraph the
   model owner (Giuseppe) did this. **For another model you must arrange the same** -- the model
-  owner uploads the target model and config to the bucket. CVN is one example.
+  owner uploads the target model and config to the bucket.
 
 ## Endpoints
 
@@ -33,7 +33,7 @@ Duplicate the stage-(a) Triton fcls to `*_eaf.fcl` and point them at the EAF URL
 - `nugraph_icarus_triton_eaf.fcl`
 - `testinference_slice_icarus_triton_eaf.fcl`
 
-(See `fcl/nugraph/` for what changed; `fcl/cvn/` for a CVN example adaptation template.)
+(See `fcl/nugraph/` for what changed; `fcl/dnnroi/` for the DNN ROI equivalent.)
 
 ## Run
 

@@ -85,7 +85,7 @@ A Triton model repository normally looks like:
     model.pt     # possible libtorch/PyTorch model file for other workflows
 ```
 
-`config.pbtxt` defines the model name, backend/platform, max batch size, inputs, and outputs. For any target model, this file is one of the main things to diff against the NuGraph worked example. CVN is one concrete example.
+`config.pbtxt` defines the model name, backend/platform, max batch size, inputs, and outputs. For any target model, this file is one of the main things to diff against the NuGraph worked example.
 
 ## Quick Checks
 

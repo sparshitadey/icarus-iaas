@@ -9,8 +9,8 @@ When a model writes new data products (art associations), ROOT needs **dictionar
 for them, or the job dies with **Error 7 / `DictionaryNotFound`** (see `docs/07`). For
 NuGraph this meant registering the `recob::Hit` <-> `anab::FeatureVector<N>`
 associations in `icaruscode/IcarusObj/`. This folder documents exactly what was added,
-as a worked example to copy the *method* from. CVN's products will differ, so you will
-register CVN's missing classes, not these.
+as a worked example to copy the *method* from. Another model's products will differ, so you will
+register that model's missing classes, not these.
 
 The full real files are in this folder: `classes.h` and `classes_def.xml`, copied
 from `srcs/icaruscode/icaruscode/IcarusObj/`. The NuGraph additions are marked with a
@@ -161,4 +161,4 @@ Empty results mean no dictionary was generated, so add the classes above and reb
 
 Run the job, read the `DictionaryNotFound` exception, and register the classes it
 names (the target model's own associations and `art::Ptr` vectors). Same procedure,
-different product types; CVN is one example.
+different product types.
