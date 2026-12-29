@@ -46,3 +46,11 @@ tmp/
 .DS_Store
 .vscode/
 .idea/
+
+# Model weights and container images
+*.sif
+*.pt
+*.ts
+*.graphdef
+.apptainer_cache/
+.apptainer_tmp/

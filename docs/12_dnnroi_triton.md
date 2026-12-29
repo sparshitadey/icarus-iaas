@@ -22,14 +22,15 @@ The three jsonnets differ only in the `TritonService` blocks for the two inducti
 | local | `localhost:8001` | `false` |
 | EAF | `triton.fnal.gov:443` | `true` |
 | NERSC | `triton-cluster-svc.ml4phys.com:443` | `true` |
+| NERSC per-node (`...-tritonnersc-localhost`) | `localhost:8001` | `false` |
 
-The NERSC endpoint is the AmSC/NERSC route (the facility-level platform is AmSC; NERSC is one facility behind it). > 🚧 **Still to add:** the three jsonnets themselves (they live under `ICARUSWireCell/icarus/` in the dev area).
+The NERSC endpoint is the AmSC/NERSC route (the facility-level platform is AmSC; NERSC is one facility behind it). The jsonnets are in `wirecell/icarus/`. The per-node variant points at a Triton server started on the same Perlmutter node as the job; its contents are currently the same as the local jsonnet.
 
 ## Where the Files Go in the Dev Area
 
 ```text
-srcs/icaruscode/icaruscode/TPC/ICARUSWireCell/icarus/*.jsonnet     <- the three Triton jsonnets
-srcs/icaruscode/fcl/reco/Stage0/data/stage0-dnnroi-triton*.fcl     <- the three fcls (from fcl/dnnroi/)
+srcs/icaruscode/icaruscode/TPC/ICARUSWireCell/icarus/*.jsonnet     <- the Triton jsonnets (from wirecell/icarus/)
+srcs/icaruscode/fcl/reco/Stage0/data/stage0-dnnroi-triton*.fcl     <- the fcls (from fcl/dnnroi/)
 ```
 
 Both directories install their contents with a glob or `install_fhicl()`. Run `mrb i` after changing a jsonnet: `WIRECELL_PATH` points at the installed copy in `localProducts`, so an edit in `srcs/` alone has no effect.
@@ -42,7 +43,7 @@ Use `stage0_run2_wcdnn_icarus.fcl` (the data variant, as in `fcl/dnnroi/`) for r
 
 ## Local Triton Server
 
-Launch from a plain host shell on the GPVM, not from inside the SL7 container:
+Launch from a plain host shell on the GPVM, not from inside the SL7 container. `server/dnnroi/build_run_apptainer_triton.sh` builds `triton.sif` from `triton.def` and starts the server. Once the image exists, the run step on its own is:
 
 ```bash
 cd <TRITON_PROJECT>        # contains models/ and triton.sif
@@ -55,7 +56,10 @@ Defaults are HTTP 8000, gRPC 8001, metrics 8002, model repository `/models`. Exp
 models/
   dnnroi-icarus-plane0/{config.pbtxt,1/model.pt}
   dnnroi-icarus-plane1/{config.pbtxt,1/model.pt}
+  cvn/{config.pbtxt,1/model.graphdef}
 ```
+
+The `cvn` model (TensorFlow graphdef) is served from the same local repository. Model weights (`model.pt`, `model.graphdef`) and `triton.sif` are not stored in this repository.
 
 `server/dnnroi/dnnroi-icarus-plane0/config.pbtxt` is the plane 0 config (`max_batch_size: 1`, input `INPUT__0` `[3,1056,1024]`, output `OUTPUT__0` `[1,1056,1024]`). If "port already in use" appears, look for a stale server with `lsof -i :8001`. If `--nv` finds no GPU files on a node, the models run on CPU instances.
 
@@ -79,6 +83,10 @@ lar -c stage0-dnnroi-tritoneaf.fcl -S inputfiles.list --process-name redo --no-o
 ```
 
 A good run logs `Connected to Triton at <host>:<port> (TLS=on|off)` and ends with `Events total = 1 passed = 1 failed = 0`. Pick a real data file; MC inputs will not work with the data fcl.
+
+## Analysing the Logs
+
+The extraction script and notebook for the grid logs are in `analysis/dnnroi/` (`analysis/README.md`).
 
 ## Grid Submission
 
