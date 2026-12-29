@@ -57,7 +57,7 @@ Triton expects a versioned dir per model with a `config.pbtxt`:
     └── 1/                     # version 1
         └── model.py           # python backend (NuGraph)  -- or model.pt for libtorch
 ```
-On EAF the models live in the RustFS (S3) model store, previously `triton-models/<model_name>` on MinIO, before the 28 Sep 2026 migration (check the bucket name in the console) (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>). Permission is needed to view, edit or upload.
+On EAF the models live in the RustFS (S3) model store, `triton-models/<model_name>`, moved from MinIO to RustFS on 28 Sep 2026 (only the storage location changed) (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>). Permission is needed to view, edit or upload.
 
 ## Config.pbtxt & Model.py -- DEFERRED (on RustFS)
 

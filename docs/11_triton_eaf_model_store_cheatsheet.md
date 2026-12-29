@@ -35,7 +35,7 @@ A new user will probably need:
 
 ## Getting RustFS / EAF Access
 
-> 📝 **Migration:** the EAF model store moved from MinIO (`minio-eaf.fnal.gov`) to RustFS (S3) at `s3-eaf.fnal.gov` on 28 Sep 2026, as notified by the EAF contact. Older notes and logs may still say MinIO.
+> 📝 **Migration:** the EAF model store moved from MinIO (`minio-eaf.fnal.gov`) to RustFS (S3) at `s3-eaf.fnal.gov` on 28 Sep 2026, as notified by the EAF contact. Only the file store location changed: client fcls, endpoints and model names are unchanged. Older notes and logs may still say MinIO.
 
 RustFS access is needed when the user needs to inspect the model repository, confirm whether a model exists, upload a new model, or modify `config.pbtxt`. Start with the EAF IaaS documentation, then request access through ServiceNow:
 
