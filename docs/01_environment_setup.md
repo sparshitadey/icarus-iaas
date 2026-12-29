@@ -29,7 +29,7 @@ Before trying to reproduce the workflow, confirm the access chain from Fermilab 
 | Bearer token / HTVault | Grid jobs and protected data access | `htgettoken -a htvaultprod.fnal.gov -i icarus` |
 | LArBatch / `project.py` | Submitting grid jobs from XML | [SBN project.py guide](https://sbnsoftware.github.io/sbndcode_wiki/Using_projectpy_for_grid_jobs.html) |
 | EAF access | Remote Triton inference on GPU infrastructure | [EAF IaaS documentation](https://eafdocs.fnal.gov/master/01_inference.html) |
-| RustFS (S3) access | Permission is needed to view, edit or upload Triton model repositories/configs (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); request access via [ServiceNow](https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31) (the MinIO-era route; confirm it still applies) |
+| RustFS (S3) access | Permission is needed to view, edit or upload Triton model repositories/configs (migrated from MinIO on 28 Sep 2026) | [RustFS console](https://s3-eaf.fnal.gov/rustfs/console/auth/login/); access: message or email Burt Holzman; log in with your Fermilab SSO credentials |
 | Triton logs / Landscape | Server-side model-load and request diagnostics | [Triton logs](https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1), [Landscape dashboard](https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1) |
 | FIFE batch dashboard | Grid job progress and held/failure states | [FIFE batch dashboard](https://fifemon.fnal.gov/monitor/d/000000116/user-batch-details?orgId=1&var-cluster=fifebatch&from=now-15m&to=now) |
 

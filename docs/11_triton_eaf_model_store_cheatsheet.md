@@ -18,7 +18,7 @@ This is the short operational guide for the server-side pieces of IaaS.
 
 - EAF IaaS documentation: <https://eafdocs.fnal.gov/master/01_inference.html>
 - RustFS model store console (view, edit and upload models; permission needed): <https://s3-eaf.fnal.gov/rustfs/console/auth/login/>
-- Model store / EAF access request (the MinIO-era route; confirm it still applies): <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
+- Access: message or email Burt Holzman (SSO login once permission is granted)
 - Server-side Triton logs: <https://landscape.fnal.gov/monitor/d/mRzFgCySz/triton-logs?orgId=1>
 - Landscape monitoring dashboard: <https://landscape.fnal.gov/monitor/goto/H9EJX6dDk?orgId=1>
 
@@ -37,11 +37,11 @@ A new user will probably need:
 
 > 📝 **Migration:** the EAF model store moved from MinIO (`minio-eaf.fnal.gov`) to RustFS (S3) at `s3-eaf.fnal.gov` on 28 Sep 2026, as notified by the EAF contact. Only the file store location changed: client fcls, endpoints and model names are unchanged. Older notes and logs may still say MinIO.
 
-RustFS access is needed when the user needs to inspect the model repository, confirm whether a model exists, upload a new model, or modify `config.pbtxt`. Start with the EAF IaaS documentation, then request access through ServiceNow:
+RustFS access is needed when the user needs to inspect the model repository, confirm whether a model exists, upload a new model, or modify `config.pbtxt`. Start with the EAF IaaS documentation, then message or email Burt Holzman to be given access. Once you have it, you log in to the console with your Fermilab SSO credentials:
 
 - EAF IaaS documentation: <https://eafdocs.fnal.gov/master/01_inference.html>
 - RustFS console login: <https://s3-eaf.fnal.gov/rustfs/console/auth/login/>
-- Model store / EAF access request (the MinIO-era route; confirm it still applies): <https://fermi.servicenowservices.com/wp?id=evg-service-item&sys_id=2b7101261b58a950d03aec21f54bcb31>
+- Access: message or email Burt Holzman (SSO login once permission is granted)
 
 Once access is granted, check:
 
