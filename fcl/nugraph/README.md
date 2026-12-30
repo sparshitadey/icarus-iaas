@@ -44,6 +44,8 @@ analyzers. The differences are tiny and localised:
 
 ## Single-slice Vs Multi-slice -- Already Present, Just Not Wired In
 
+> The Triton multi-slice wiring is now implemented: see the next section for the fcls that do it. What follows describes the presets the single-slice files carry.
+
 The prolog files **already define** the multi-slice chain; it's just commented out of
 the producer paths. To enable it you switch the loader and add the producers to the
 path. The relevant presets:
@@ -72,7 +74,7 @@ These are the fcls that wire the multi-slice chain to Triton, using the two Soni
 | `testinference_multislice_icarus_triton_eaf.fcl` | job: multi-slice V1 on EAF (`triton.fnal.gov:443`, `ssl: true`) |
 | `testinference_multislice_batched_icarus_triton_eaf.fcl` | job: multi-slice V2 (batched) on EAF |
 
-The path in every multi-slice job is `NCCSlicesCryoE/W` then the NuGraph producer for each cryostat. These variants are still being tested.
+The path in every multi-slice job is `NCCSlicesCryoE/W` then the NuGraph producer for each cryostat. The two Triton modules behind them were validated end to end against local Triton and EAF; grid submission of these configurations and a V1 against V2 comparison are the next steps.
 
 ## Quick Map of the Model-specific Knobs
 

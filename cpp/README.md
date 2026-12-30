@@ -19,7 +19,7 @@ The dev area was built on icaruscode `v10_06_00_01p01`. Everything below lives u
 | File | Change |
 |---|---|
 | `icaruscode/TPC/NuGraph/CMakeLists.txt` | Adds `cet_build_plugin` entries for the two Sonic modules (linking `lardataobj::RecoBase`, `larrecodnn::NuGraphBaseTools` and `larrecodnn::ImagePatternAlgs_NuSonic_Triton`). |
-| `icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc` | In the multi-slice loop, the per-slice id map is no longer concatenated as it is. Each plane's entries are rebuilt from a running offset, so the index into the concatenated plane stays unique across slices. The old lines are kept as a comment. |
+| `icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc` | In the multi-slice loop, the per-slice id map is no longer concatenated as it is. Each plane's entries are rebuilt from a running offset, so the index into the concatenated plane stays unique across slices (without this, `FilterDecoder::writeToEvent` can corrupt the heap). The old lines are kept as a comment. |
 | `icaruscode/IcarusObj/classes.h`, `classes_def.xml` | Dictionary entries for the NuGraph associations and the `std::vector<art::Ptr<...>>` products (the same content as `dictionaries/`). |
 | `icaruscode/TPC/NuGraph/nugraph_icarus.fcl` | Comment marking the libtorch preset and the Triton alternative. |
 | `icaruscode/TPC/NuGraph/testinference_slice_icarus.fcl` | Typo fix in a comment (`setup_tritonserver-nugraph-v0.sh`). |
@@ -33,4 +33,4 @@ The Triton model these modules talk to is `nugraph2_icarus_mpvmprbnb` (`server/R
 
 ## Status
 
-The two Sonic modules are in the dev area; the multi-slice and batched configurations are still being tested, and no timing comparison of Version 1 against Version 2 is recorded in this repository yet.
+Both Sonic modules are implemented and were validated end to end against a local Apptainer Triton server and the EAF endpoint. Next: grid submission of the multi-slice configuration (a fresh tarball from the dev area, the grid XML pointed at the multi-slice fcl), then a Version 1 against Version 2 comparison; no timing comparison is recorded in this repository yet.

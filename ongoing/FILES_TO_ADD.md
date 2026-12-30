@@ -47,9 +47,9 @@ Full real `classes.h` and `classes_def.xml` are in. NuGraph additions marked `<!
 - `cpp/ng2_icaruscode.diff`: the dev-area diff (`CMakeLists.txt`, the multi-slice id-offset change in `ICARUSNuGraphInference_module.cc`, dictionaries, small fcl edits).
 - Linked, not vendored: `larrecodnn/NuGraph/NuGraphInference_module.cc`, `larrecodnn/NuGraph/NuGraphInferenceSonicTriton_module.cc`, `icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc`, and the WCT Triton client for DNN ROI (`wire-cell-toolkit/pytorch/src/{DNNROIFinding,TorchService}.cxx`).
 
-## 7. Multi-slice / Multi-batch   ✅ [FILES IN, TESTING ONGOING]
+## 7. Multi-slice / Multi-batch   ✅ [IMPLEMENTED, FILES IN]
 
-The seven multi-slice and batched fcls are in `fcl/nugraph/` (table in `fcl/nugraph/README.md`). Still to do: finish testing them, and record a V1 against V2 timing comparison.
+The seven multi-slice and batched fcls are in `fcl/nugraph/` (table in `fcl/nugraph/README.md`). Validated end to end against local Triton and EAF. Still to do: grid submission of the multi-slice configuration, and a V1 against V2 comparison.
 
 ## 8. Failure Modes   ⏳ [COMING SOON]
 

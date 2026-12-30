@@ -10,7 +10,7 @@
 
 ## ⚠️ Work in Progress
 
-This repository is a live technical handoff, not a frozen production manual. The NuGraph2 benchmark path is documented from local validation through EAF/grid submission and stress testing, while multi-slice and multi-batch extensions are still being tested. The DNN ROI path (local, EAF and NERSC) is documented in `docs/12` and `docs/13`. Treat commands as reproducible starting points, then check the latest commits and `WORKLOG.md` before launching large jobs.
+This repository is a live technical handoff, not a frozen production manual. The NuGraph2 benchmark path is documented from local validation through EAF/grid submission and stress testing, and the NuSonic multi-slice (V1) and batched (V2) modules in `cpp/` are validated end to end against local Triton and EAF. Grid submission of the multi-slice configurations and the V1 against V2 comparison are next. The DNN ROI path (local, EAF and NERSC) is documented in `docs/12` and `docs/13`. Treat commands as reproducible starting points, then check the latest commits and `WORKLOG.md` before launching large jobs.
 
 > 📝 **Reference-path note:** paths under `/exp/icarus/app/users/sdey2/...` are provenance locations from the original NuGraph2 setup. They are useful places to inspect the benchmark files, but they should not be used as writable output areas by a new user. Runnable templates use placeholders such as `<USER>`, `<DEV_AREA>`, and `&user;`.
 

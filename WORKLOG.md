@@ -44,7 +44,7 @@ The goal is provenance, not polish. Use this file to understand why the reposito
 
 ## Coming Soon (to Be Added to This Repo)
 
-- The multi-slice / multi-batch fcls (-> `fcl/`) and the NuSonic-multi-slice module reference.
+- ✅ Done: the multi-slice / multi-batch fcls (`fcl/nugraph/`) and the NuSonic multi-slice modules (`cpp/`).
 - The plotting + log-scan notebooks (-> `analysis/notebooks/`).
 - Real copies of the working fcls / launch script / XML (currently documented as
   pointers to their on-disk canonical locations).
