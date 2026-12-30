@@ -62,10 +62,15 @@ A write-up of the known DNN ROI failure modes (for example the `DaqDecoderICARUS
 ## 10. Cheat Sheets -> `docs/`   ✅ [DONE]
 
 - `docs/09_grep_cheatsheet.md` - common grep patterns for grid logs, fcls, and Triton output.
-- `docs/10_job_submission_cheatsheet.md` - `project.py` and `jobsub`, including the EL9 submission sequence and log backup.
+- `docs/10_job_submission_cheatsheet.md` - `project.py` and `jobsub`, including the EL9 submission sequence, building and inspecting the code tarball, making the input file list, and log backup.
 - `docs/11_triton_eaf_model_store_cheatsheet.md` - EAF, the RustFS model store, model locations, and Triton logs.
 - `docs/12_dnnroi_triton.md`, `docs/13_dnnroi_results.md`, `docs/14_transfer_time_opensearch.md` - DNN ROI guide, results, and transfer-time export.
 
-## 11. Repo Hygiene -> `.gitignore`   ✅ [DONE]
+## 11. AI Assistant Support -> `ai-assistant/`   ✅ [DONE]
+
+- `ai-assistant/context.md`, `prompts.md` and four playbooks (replicate DNN ROI, analyse a run, debug a failure, port a model).
+- `AGENTS.md`, `CLAUDE.md` and `.claude/skills/icarus-iaas/` as short entry points. When a gap in `context.md` is closed, update it and the matching playbook in the same commit.
+
+## 12. Repo Hygiene -> `.gitignore`   ✅ [DONE]
 
 Avoids committing ROOT files, logs, tarballs, model weights (apart from those in `server/models/`), containers (`*.sif`), local environments, tokens, and generated outputs.
