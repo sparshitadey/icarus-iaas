@@ -9,7 +9,8 @@
       check the outdir / workdir / tarball paths point at YOUR areas. <<<
 
   Drives project.py:
-    project.py --xml testsubmit.xml --stage ng2test --submit
+    project.py with this file as the xml, stage ng2test and the submit action
+    (the exact command is in docs/10_job_submission_cheatsheet.md)
   See grid/README.md and docs/05_grid_submission.md.
   ============================================================================
 -->

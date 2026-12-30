@@ -143,7 +143,7 @@ grep -Rni "error\|exception\|failed\|triton\|cannot\|file\|art::Exception" .
 
 ## Back Up log.tar Files
 
-Job outputs and logs in `/pnfs/icarus/scratch/` are subject to the scratch cleanup policy and may be removed, so copy the `log.tar` files you need for analysis to persistent storage as soon as a run finishes. The DNN ROI analysis (`analysis/dnnroi/`) reads these files directly. 💾
+Job outputs and logs in `/pnfs/icarus/scratch/` are subject to the scratch cleanup policy and may be removed, so copy the `log.tar` files you need for analysis to persistent storage as soon as a run finishes. The DNN ROI analysis (`analysis/notebooks/dnnroi/`) reads these files directly. 💾
 
 ```bash
 # Where the run's logs are (the <logdir> of the XML) and where to keep them

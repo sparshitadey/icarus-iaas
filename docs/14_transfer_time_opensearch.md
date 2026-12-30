@@ -36,6 +36,6 @@ If the run is a single cluster, drop the `OR` part so the query reads `JobsubJob
 1. Run the visualisation so the histogram is drawn.
 2. Open **Inspect** (top right of the visualisation).
 3. Choose **Download CSV** and pick the formatted or raw version (the menu wording can differ slightly between OpenSearch Dashboards versions).
-4. Save the CSV next to the other run CSVs and read it with `transfer_time.ipynb` or any notebook or script that makes a histogram or a median and percentiles.
+4. Save the CSV next to the other run CSVs and make the histogram, median and percentiles from it with `analysis/notebooks/dnnroi/transfer_time.ipynb` (set `CSV_PATH`, and `BINNED = True` for the Inspect export).
 
 > 💡 The histogram export holds binned counts. If you need one row per transfer (for a median and percentiles), try Discover on the same index and query with the `transfer_time`, `cluster` and `SourcePath` columns added, and export from there if your account allows it.

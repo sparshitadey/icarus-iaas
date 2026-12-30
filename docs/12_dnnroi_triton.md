@@ -97,7 +97,7 @@ A good run logs `Connected to Triton at <host>:<port> (TLS=on|off)` and ends wit
 
 ## Analysing the Logs
 
-The extraction script and notebook for the grid logs are in `analysis/dnnroi/` (`analysis/README.md`).
+The extraction script and notebook for the grid logs are in `analysis/notebooks/dnnroi/` (`analysis/README.md`).
 
 ## Grid Submission
 

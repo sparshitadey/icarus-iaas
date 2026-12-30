@@ -34,8 +34,8 @@ Full real `classes.h` and `classes_def.xml` are in. NuGraph additions marked `<!
 
 ## 5. Analysis -> `analysis/`
 
-- ✅ [DONE] `analysis/dnnroi/`: `iaas_extract.py`, `iaas_analysis_v2.ipynb`, `configs_template.txt` (the shared template).
-- ⏳ [TO ADD] `transfer_time.ipynb` and `fig_transfer_time.png` (input transfer times; export recipe in `docs/14`), from `IaaS-TritonEAF/analysis/`.
+- ✅ [DONE] `analysis/notebooks/dnnroi/`: `iaas_extract.py`, `iaas_analysis_v2.ipynb`, `configs_template.txt` (the shared template), `iaas_memcheck.py`, `plot_gen.py`, `transfer_time.ipynb`.
+- ✅ [DONE] `transfer_time.ipynb` (input transfer times; export recipe in `docs/14`), in `analysis/notebooks/dnnroi/`.
 - ✅ [DONE] `iaas_memcheck.py` and `plot_gen.py`.
 - ⏳ [OPTIONAL, location not found yet] `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
 - ⏳ [DEFERRED] NuGraph runtime/throughput plotting notebook and the batch `log.tar` failure-scan notebook.

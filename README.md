@@ -106,7 +106,8 @@ icarus-iaas/
 ├── cpp/                       <- NuGraph2 Sonic Triton modules (V1, V2) and the dev-area diff
 ├── grid/                      <- project.py XML, log extraction helper, DNN ROI XMLs
 ├── wirecell/                  <- DNN ROI WireCell jsonnets (Triton variants)
-├── analysis/                  <- plotting/log-scan notebooks, DNN ROI extraction kit
+├── analysis/                  <- plotting/log-scan notebooks
+│   └── notebooks/dnnroi/      <- DNN ROI extraction kit, notebook and plot scripts
 └── scripts/                   <- small health-check helpers
 ```
 
@@ -219,7 +220,7 @@ The `assets/` folder contains small documentation figures extracted from Sparshi
 
 A more detailed chronological work log is available here:
 
-- DNN ROI results talk: [ICARUS DNN ROI IaaS presentation (SBN DocDB 49777)](https://sbn-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=49777) (a benchmark of what the plots in `analysis/dnnroi/` reproduce; updated results are in `docs/13`)
+- DNN ROI results talk: [ICARUS DNN ROI IaaS presentation (SBN DocDB 49777)](https://sbn-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=49777) (a benchmark of what the plots in `analysis/notebooks/dnnroi/` reproduce; updated results are in `docs/13`)
 - [Detailed NuGraph/IaaS setup log](https://docs.google.com/document/d/1qyF87ECWyGI3lJy5Wjoq8Hrr3RefnoGOLZa6wySlyGs/edit?tab=t.0)
 
 This repository is based on the NuGraph/IaaS workflow developed and tested by Sparshita Dey. The linked log preserves the longer setup trail behind the cleaned workflow documented here.
