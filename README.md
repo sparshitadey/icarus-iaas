@@ -24,6 +24,7 @@ This repository is a live technical handoff, not a frozen production manual. The
 - [Status At A Glance](#status-at-a-glance)
 - [Repository Map](#repository-map)
 - [Documentation Index](#documentation-index)
+- [AI Assistant Support](#ai-assistant-support)
 - [Quick Start](#quick-start)
 - [What Is Reusable?](#what-is-reusable)
 - [Known Working Benchmark](#known-working-benchmark)
@@ -74,10 +75,13 @@ The NuGraph2 Triton-via-EAF path has been demonstrated from small validation job
 ```text
 icarus-iaas/
 ├── README.md                  <- orientation and contents
+├── AGENTS.md, CLAUDE.md       <- entry points for AI assistants (point to ai-assistant/)
 ├── WORKLOG.md                 <- chronological record of what was tried
 ├── ongoing/                   <- working notes: files still to add, and follow-ups
 │   ├── FILES_TO_ADD.md
 │   └── TODO.md
+├── ai-assistant/              <- context, playbooks and starter prompts for working with an AI assistant
+├── .claude/skills/            <- the icarus-iaas skill for Claude Code
 ├── assets/                    <- small documentation figures extracted from slides
 ├── docs/                      <- ordered technical guides
 │   ├── 00_before_you_start.md
@@ -133,6 +137,22 @@ icarus-iaas/
 | [`docs/12_dnnroi_triton.md`](docs/12_dnnroi_triton.md) | DNN ROI through Triton: jsonnet/fcl wiring, local, EAF and NERSC endpoints, grid submission, known failures |
 | [`docs/13_dnnroi_results.md`](docs/13_dnnroi_results.md) | DNN ROI scale-test results: CPU vs EAF vs NERSC, failed-call rates, where the time goes |
 | [`docs/14_transfer_time_opensearch.md`](docs/14_transfer_time_opensearch.md) | Input transfer times from OpenSearch (fife-dh-*): the query template and how to export the data |
+
+---
+
+## AI Assistant Support
+
+This part of the repository exists to make it easier for anyone who is using an AI assistant to interpret it, and to make it easier for the AI they are working with to work with them. 🤖
+
+| Where | What |
+|---|---|
+| [`ai-assistant/README.md`](ai-assistant/README.md) | What is there and how to use it with Claude Code, other coding assistants and chat assistants |
+| [`ai-assistant/context.md`](ai-assistant/context.md) | Repository map, facts that are easy to get wrong, and the known gaps |
+| [`ai-assistant/playbooks/`](ai-assistant/playbooks/) | Step-by-step playbooks: replicate DNN ROI, analyse a run, debug a failure, port a model |
+| [`ai-assistant/prompts.md`](ai-assistant/prompts.md) | Starter prompts to paste into any assistant |
+| `AGENTS.md`, `CLAUDE.md`, `.claude/skills/icarus-iaas/` | Short entry points that assistants pick up automatically and that point back to the folder above |
+
+> 🔑 Do not paste tokens or credentials into an assistant. Check anything that changes a server, a model store or a grid submission against the guide it cites.
 
 ---
 
