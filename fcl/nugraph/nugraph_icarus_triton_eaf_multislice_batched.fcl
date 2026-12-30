@@ -1,0 +1,29 @@
+#include "nugraph_icarus_triton_eaf.fcl"
+
+BEGIN_PROLOG
+
+NGMultiSliceBatchedCryoE: @local::NuGraphCryoE
+NGMultiSliceBatchedCryoE.module_type:                                    "ICARUSNuGraphInferenceSonicTritonBatched"
+NGMultiSliceBatchedCryoE.SlicesLabel:                                    "NCCSlicesCryoE"
+NGMultiSliceBatchedCryoE.HitLabel:                                       "pandoraGausCryoE"
+NGMultiSliceBatchedCryoE.debug:                                          false
+NGMultiSliceBatchedCryoE.LoaderTool.tool_type:                           "ICARUSNuGraphMultiLoader"
+NGMultiSliceBatchedCryoE.LoaderTool.PandoraLabel:                        "pandoraGausCryoE"
+NGMultiSliceBatchedCryoE.LoaderTool.SlicesLabel:                         "NCCSlicesCryoE"
+NGMultiSliceBatchedCryoE.LoaderTool.ClusterLabel:                        "cluster3DCryoE"
+NGMultiSliceBatchedCryoE.DecoderTools.FilterDecoderTool.hitInput:        "cluster3DCryoE"
+NGMultiSliceBatchedCryoE.DecoderTools.SemanticDecoderTool.hitInput:      "cluster3DCryoE"
+
+NGMultiSliceBatchedCryoW: @local::NuGraphCryoW
+NGMultiSliceBatchedCryoW.module_type:                                    "ICARUSNuGraphInferenceSonicTritonBatched"
+NGMultiSliceBatchedCryoW.SlicesLabel:                                    "NCCSlicesCryoW"
+NGMultiSliceBatchedCryoW.HitLabel:                                       "pandoraGausCryoW"
+NGMultiSliceBatchedCryoW.debug:                                          false
+NGMultiSliceBatchedCryoW.LoaderTool.tool_type:                           "ICARUSNuGraphMultiLoader"
+NGMultiSliceBatchedCryoW.LoaderTool.PandoraLabel:                        "pandoraGausCryoW"
+NGMultiSliceBatchedCryoW.LoaderTool.SlicesLabel:                         "NCCSlicesCryoW"
+NGMultiSliceBatchedCryoW.LoaderTool.ClusterLabel:                        "cluster3DCryoW"
+NGMultiSliceBatchedCryoW.DecoderTools.FilterDecoderTool.hitInput:        "cluster3DCryoW"
+NGMultiSliceBatchedCryoW.DecoderTools.SemanticDecoderTool.hitInput:      "cluster3DCryoW"
+
+END_PROLOG

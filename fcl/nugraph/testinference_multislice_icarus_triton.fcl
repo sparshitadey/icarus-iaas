@@ -1,0 +1,81 @@
+
+#include "nugraph_icarus_triton_multislice.fcl"
+#include "services_common_icarus.fcl"
+#include "services_icarus_simulation.fcl"
+
+process_name: "multiSliceTritonTest"
+
+services: {
+  TFileService:          { fileName: "reco_hist_multislice_triton.root" }
+  TimeTracker:           {}
+  MemoryTracker:         {}
+  RandomNumberGenerator: {}
+  @table::icarus_common_services
+  @table::icarus_backtracking_services
+  message: @local::icarus_message_services_prod_debug
+
+  ParticleInventoryService: {
+    ParticleInventory: {
+      EveIdCalculator:  "EmEveIdCalculator"
+      G4ModuleLabel:    "largeant"
+      OverrideRealData: true
+    }
+  }
+}
+
+source: {
+  module_type: RootInput
+  maxEvents:   -1
+}
+
+outputs: {
+  rootOutput: {
+    module_type:               RootOutput
+    dataTier:                  "reconstructed"
+    compressionLevel:          1
+    saveMemoryObjectThreshold: 0
+    fileName:                  "%ifb_%tc-%p.root"
+    fileProperties:            { maxInputFiles: 1 }
+    checkFileName:             false
+    SelectEvents:              []
+    outputCommands:            [ "keep *_*_*_*" ]
+  }
+}
+
+physics: {
+
+  producers: {
+    NCCSlicesCryoE:    @local::NCCSlicesCryoE
+    NCCSlicesCryoW:    @local::NCCSlicesCryoW
+    NGMultiSliceCryoE: @local::NGMultiSliceCryoE
+    NGMultiSliceCryoW: @local::NGMultiSliceCryoW
+  }
+
+  analyzers: {
+    NuGraphAnaCryoE: { module_type: "NuGraphAnalyzer"  NuGraphLabel: "NGMultiSliceCryoE" }
+    NuGraphAnaCryoW: { module_type: "NuGraphAnalyzer"  NuGraphLabel: "NGMultiSliceCryoW" }
+  }
+
+  reco: [ NCCSlicesCryoE, NCCSlicesCryoW, NGMultiSliceCryoE, NGMultiSliceCryoW ]
+  trigger_paths: [ reco ]
+
+  ana:        [ NuGraphAnaCryoE, NuGraphAnaCryoW ]
+  streamROOT: [ rootOutput ]
+  end_paths:  [ ana, streamROOT ]
+}
+
+# Enable debug for first run; turn off for timing run
+physics.producers.NGMultiSliceCryoE.debug: true
+physics.producers.NGMultiSliceCryoW.debug: true
+
+# Local Apptainer Triton server -- no SSL, localhost
+physics.producers.NGMultiSliceCryoE.TritonConfig.serverURL: "localhost:8001"
+physics.producers.NGMultiSliceCryoE.TritonConfig.ssl:        false
+physics.producers.NGMultiSliceCryoW.TritonConfig.serverURL: "localhost:8001"
+physics.producers.NGMultiSliceCryoW.TritonConfig.ssl:        false
+
+physics.producers.NGMultiSliceCryoE.TritonConfig.modelName: "nugraph2_icarus_mpvmprbnb"
+physics.producers.NGMultiSliceCryoW.TritonConfig.modelName: "nugraph2_icarus_mpvmprbnb"
+
+services.BackTrackerService.BackTracker.G4ModuleLabel:         "largeant"
+services.BackTrackerService.BackTracker.SimChannelModuleLabel: "daq:simpleSC"

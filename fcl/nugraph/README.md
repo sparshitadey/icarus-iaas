@@ -58,6 +58,22 @@ So "multi-slice" is mostly: swap loader tool, point the decoder/loader labels at
 NCC slices, and add `NCCSlices* -> NGMultiSlice* -> ngfilteredhits*` into `reco`.
 (The EAF top-level file has these lines stubbed/commented ready to uncomment.)
 
+## Multi-slice Triton Variants
+
+These are the fcls that wire the multi-slice chain to Triton, using the two Sonic modules in `cpp/` (`cpp/README.md`). The `nugraph_*` files are prologs and the `testinference_*` files are top-level jobs.
+
+| file | role |
+|------|------|
+| `nugraph_icarus_triton_multislice.fcl` | prolog: `NGMultiSlice*` with `ICARUSNuGraphInferenceSonicTriton` (V1), local Triton |
+| `nugraph_icarus_triton_eaf_multislice.fcl` | prolog: the same for EAF |
+| `nugraph_icarus_triton_eaf_multislice_batched.fcl` | prolog: `NGMultiSliceBatched*` with `ICARUSNuGraphInferenceSonicTritonBatched` (V2), EAF |
+| `testinference_multislice_icarus.fcl` | job: multi-slice with libtorch (no Triton), the reference |
+| `testinference_multislice_icarus_triton.fcl` | job: multi-slice V1, local Triton |
+| `testinference_multislice_icarus_triton_eaf.fcl` | job: multi-slice V1 on EAF (`triton.fnal.gov:443`, `ssl: true`) |
+| `testinference_multislice_batched_icarus_triton_eaf.fcl` | job: multi-slice V2 (batched) on EAF |
+
+The path in every multi-slice job is `NCCSlicesCryoE/W` then the NuGraph producer for each cryostat. These variants are still being tested.
+
 ## Quick Map of the Model-specific Knobs
 
 | knob | value (NuGraph) |
@@ -69,6 +85,6 @@ NCC slices, and add `NCCSlices* -> NGMultiSlice* -> ngfilteredhits*` into `reco`
 | EAF `serverURL` / `ssl` | `triton.fnal.gov:443` / `true` |
 | single-slice loader | `ICARUSNuGraphLoader` |
 | multi-slice loader | `ICARUSNuGraphMultiLoader` |
-| multi-slice module | `ICARUSNuGraphInference` |
+| multi-slice module | `ICARUSNuGraphInference` (libtorch); `ICARUSNuGraphInferenceSonicTriton` (V1) or `...SonicTritonBatched` (V2) for Triton |
 
 For another model, find the equivalents of these and change only them. `../dnnroi/` is a second worked example (a WireCell-hosted model); `docs/08` gives the general recipe.

@@ -1,0 +1,84 @@
+#include "nugraph_icarus_triton_eaf_multislice_batched.fcl"
+#include "services_common_icarus.fcl"
+#include "services_icarus_simulation.fcl"
+
+process_name: "multiSliceBatchedEAFTest"
+
+services:
+{
+  TFileService:          { fileName: "reco_hist_multislice_batched_eaf.root" }
+  TimeTracker:           {}
+  MemoryTracker:         {}
+  RandomNumberGenerator: {}
+  @table::icarus_common_services
+  @table::icarus_backtracking_services
+  message:               @local::icarus_message_services_prod_debug
+  ParticleInventoryService: {
+    ParticleInventory: {
+      EveIdCalculator:  "EmEveIdCalculator"
+      G4ModuleLabel:    "largeant"
+      OverrideRealData: true
+    }
+  }
+}
+
+source:
+{
+  module_type: RootInput
+  maxEvents:   -1
+}
+
+outputs:
+{
+  rootOutput:
+  {
+    module_type:               RootOutput
+    dataTier:                  "reconstructed"
+    compressionLevel:          1
+    saveMemoryObjectThreshold: 0
+    fileName:                  "%ifb_%tc-%p.root"
+    fileProperties:            { maxInputFiles: 1 }
+    checkFileName:             false
+    SelectEvents:              []
+    outputCommands:            [ "keep *_*_*_*" ]
+  }
+}
+
+physics:
+{
+  producers:
+  {
+    NCCSlicesCryoE:           @local::NCCSlicesCryoE
+    NCCSlicesCryoW:           @local::NCCSlicesCryoW
+    NGMultiSliceBatchedCryoE: @local::NGMultiSliceBatchedCryoE
+    NGMultiSliceBatchedCryoW: @local::NGMultiSliceBatchedCryoW
+  }
+
+  analyzers:
+  {
+    NuGraphAnaBatchedCryoE: { module_type: "NuGraphAnalyzer"  NuGraphLabel: "NGMultiSliceBatchedCryoE" }
+    NuGraphAnaBatchedCryoW: { module_type: "NuGraphAnalyzer"  NuGraphLabel: "NGMultiSliceBatchedCryoW" }
+  }
+
+  reco: [ NCCSlicesCryoE, NCCSlicesCryoW, NGMultiSliceBatchedCryoE, NGMultiSliceBatchedCryoW ]
+  trigger_paths: [ reco ]
+
+  ana:        [ NuGraphAnaBatchedCryoE, NuGraphAnaBatchedCryoW ]
+  streamROOT: [ rootOutput ]
+  end_paths:  [ ana, streamROOT ]
+}
+
+# EAF Triton endpoint
+physics.producers.NGMultiSliceBatchedCryoE.TritonConfig.serverURL:            "triton.fnal.gov:443"
+physics.producers.NGMultiSliceBatchedCryoE.TritonConfig.ssl:                   true
+physics.producers.NGMultiSliceBatchedCryoE.TritonConfig.sslRootCertificates:  "/etc/pki/tls/certs/ca-bundle.crt"
+physics.producers.NGMultiSliceBatchedCryoW.TritonConfig.serverURL:            "triton.fnal.gov:443"
+physics.producers.NGMultiSliceBatchedCryoW.TritonConfig.ssl:                   true
+physics.producers.NGMultiSliceBatchedCryoW.TritonConfig.sslRootCertificates:  "/etc/pki/tls/certs/ca-bundle.crt"
+
+# Enable debug for first run; turn off for timing run
+physics.producers.NGMultiSliceBatchedCryoE.debug: true
+physics.producers.NGMultiSliceBatchedCryoW.debug: true
+
+services.BackTrackerService.BackTracker.G4ModuleLabel:         "largeant"
+services.BackTrackerService.BackTracker.SimChannelModuleLabel: "daq:simpleSC"
