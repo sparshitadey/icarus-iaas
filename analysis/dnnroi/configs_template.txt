@@ -1,13 +1,19 @@
-# configs_template.txt -- copy to configs.txt and edit.
-# One run per line: <label> <glob of job directories>. Each job directory holds a log.tar.
-# Lines starting with # are ignored. If you have not run a configuration, comment out its line.
-# Reuse these labels where you can; the notebook knows their colours and names.
+# configs.txt for iaas_extract.py
 #
-# label            glob of job directories
-cpu                /path/to/jobs/cpu_test/50/*
-fg_eaf             /path/to/jobs/eaf_test/50/*
-fg_nersc           /path/to/jobs/nersc_test_wan/50/*
-nersc_spin         /path/to/jobs/nersc_test/50_atnersc/*
-nersc_pernode      /path/to/jobs/nersc_pernode/50/*
-# fg_eaf_ramp      /path/to/jobs/eaf_test/3000/*
-# fg_nersc_ramp    /path/to/jobs/nersc_test_wan/3000/*
+# One run per line: a short label, then a glob that matches that run's job directories
+# (one directory per grid job, each holding the log.tar that project.py / larbatch wrote).
+# Lines starting with '#' are ignored, so comment out runs you don't have.
+#
+# Replace the paths with your own. If you can, keep these labels: the notebook knows
+# them (colours, display names), and it compares everything with "cpu".
+#
+# label          glob of job directories
+cpu              /path/to/your/logs/cpu_run/*
+fg_eaf           /path/to/your/logs/fermigrid_to_eaf_run/*
+fg_nersc         /path/to/your/logs/fermigrid_to_nersc_spin_run/*
+nersc_spin       /path/to/your/logs/nersc_to_spin_run/*
+nersc_pernode    /path/to/your/logs/nersc_pernode_gpu_run/*
+
+# Large load tests (optional). A wildcard can cover several submissions at once.
+#fg_nersc_ramp   /path/to/your/logs/nersc_ramp_w*/*
+#fg_eaf_ramp     /path/to/your/logs/eaf_ramp_w*/*

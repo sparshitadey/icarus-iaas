@@ -10,7 +10,7 @@ Legend: ✅ **Done** = real file in repo; ⏳ **Deferred** = waiting on a file o
 
 - `fcl/nugraph/`: all six real fcls are in (dev-path in a comment placeholdered as `<USER>`/`<DEV_AREA>`).
 - `fcl/dnnroi/`: Stage0 fcls for EAF, local and NERSC (and the per-node localhost variant), plus the reference fcl. WireCell jsonnets are in `wirecell/icarus/`.
-- ⏳ [TO CONFIRM] `stage0-dnnroi-tritonnersc-localhost.fcl` is generated from the EAF fcl; check it matches the fcl used for the per-node run.
+- ✅ The five fcls match the versions in the dev area (`icaruscode-v10_24_00_tar/srcs/icaruscode/fcl/reco/Stage0/data/`), including the per-node localhost one.
 
 ## 2. Triton Server Side -> `server/`
 
@@ -34,9 +34,9 @@ Full real `classes.h` and `classes_def.xml` are in. NuGraph additions marked `<!
 
 ## 5. Analysis -> `analysis/`
 
-- ✅ [DONE] `analysis/dnnroi/`: `iaas_extract.py`, `iaas_analysis_v2.ipynb`, `configs_template.txt`.
-- ⏳ [TO ADD] `transfer_time.ipynb` and `fig_transfer_time.png` (input transfer times; export recipe in `docs/14`).
-- ⏳ [TO ADD, OPTIONAL] `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
+- ✅ [DONE] `analysis/dnnroi/`: `iaas_extract.py`, `iaas_analysis_v2.ipynb`, `configs_template.txt` (the shared template).
+- ⏳ [TO ADD] `transfer_time.ipynb` and `fig_transfer_time.png` (input transfer times; export recipe in `docs/14`), from `IaaS-TritonEAF/analysis/`.
+- ⏳ [TO ADD, OPTIONAL] `iaas_memcheck.py` and `plot_gen.py` from the same folder; `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
 - ⏳ [DEFERRED] NuGraph runtime/throughput plotting notebook and the batch `log.tar` failure-scan notebook.
 
 ## 6. Inference Module .cc   ⏳ [TO ADD]
