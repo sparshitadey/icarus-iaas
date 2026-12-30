@@ -241,7 +241,7 @@ This repository is based on the NuGraph/IaaS workflow developed and tested by Sp
 
 | Status | Item |
 |---|---|
-| ✅ In repo | Six NuGraph FHiCL files, Triton launch scripts, dictionary additions, grid XML, log-extraction helper; four DNN ROI Stage0 fcls and WireCell jsonnets, DNN ROI grid XMLs and submission scripts, plane 0 model config, Triton launch script, DNN ROI analysis kit |
+| ✅ In repo | NuGraph2: six FHiCL files plus the seven multi-slice and batched Triton fcls, the two Sonic Triton modules (V1, V2) and the dev-area diff (`cpp/`), dictionary additions, Triton launch scripts, grid XML, log-extraction helper. DNN ROI: four Stage0 fcls and WireCell jsonnets, grid XMLs and submission scripts, plane 0, plane 1 and CVN model configs, `triton.def`, Triton launch script, analysis kit |
 | ⏳ On RustFS | Real `config.pbtxt` and `model.py` for `triton-models/nugraph2_icarus_mpvmprbnb` |
-| 🚧 Testing | Multi-slice and multi-batch path |
-| ⏳ To add | NuGraph module sources (C++), NuGraph plotting notebooks |
+| 🚧 Next | NuGraph2 multi-slice and batched path: grid submission, and a V1 against V2 comparison |
+| ⏳ To add | NuGraph plotting notebooks; failure modes write-up; optionally the per-node `triton_wrapper.sh` and `triton_metrics_summary.py` |
