@@ -1,0 +1,145 @@
+diff --git a/icaruscode/IcarusObj/classes.h b/icaruscode/IcarusObj/classes.h
+index 05e6001a..9ea9f00e 100644
+--- a/icaruscode/IcarusObj/classes.h
++++ b/icaruscode/IcarusObj/classes.h
+@@ -22,6 +22,14 @@
+ #include "lardataobj/RawData/OpDetWaveform.h"
+ #include <vector>
+ 
++#include "lardataobj/RecoBase/Hit.h"
++#include "lardataobj/AnalysisBase/MVAOutput.h"
++#include "lardataobj/RecoBase/Slice.h"
++#include "lardataobj/RecoBase/Cluster.h"
++#include "lardataobj/RecoBase/Track.h"
++#include "lardataobj/RecoBase/Shower.h"
++
++
+ namespace {
+   icarus::SimEnergyDepositSummary EDepSum;
+ }
+diff --git a/icaruscode/IcarusObj/classes_def.xml b/icaruscode/IcarusObj/classes_def.xml
+index 4abf7c8b..c9358034 100644
+--- a/icaruscode/IcarusObj/classes_def.xml
++++ b/icaruscode/IcarusObj/classes_def.xml
+@@ -104,4 +104,36 @@
+   <class name="art::Wrapper<art::Assns<icarus::Hit,recob::ChannelROI,void>>"/>
+   <class name="art::Wrapper<art::Assns<recob::ChannelROI,icarus::Hit,void>>"/>
+ 
++
++  <!--New Add -->
++  <!-- NuGraph: recob::Hit <-> anab::FeatureVector associations -->
++  <class name="art::Assns<recob::Hit, anab::FeatureVector<1>, void>" />
++  <class name="art::Assns<recob::Hit, anab::FeatureVector<5>, void>" />
++  <class name="art::Wrapper<art::Assns<recob::Hit, anab::FeatureVector<1>, void>>" />
++  <class name="art::Wrapper<art::Assns<recob::Hit, anab::FeatureVector<5>, void>>" />
++
++  <class name="art::Assns<anab::FeatureVector<1>, recob::Hit, void>" />
++  <class name="art::Assns<anab::FeatureVector<5>, recob::Hit, void>" />
++  <class name="art::Wrapper<art::Assns<anab::FeatureVector<1>, recob::Hit, void>>" />
++  <class name="art::Wrapper<art::Assns<anab::FeatureVector<5>, recob::Hit, void>>" />
++
++  <class name="std::pair<art::Ptr<recob::Hit>, art::Ptr<anab::FeatureVector<1>>>" />
++  <class name="std::pair<art::Ptr<recob::Hit>, art::Ptr<anab::FeatureVector<5>>>" />
++  <class name="std::pair<art::Ptr<anab::FeatureVector<1>>, art::Ptr<recob::Hit>>" />
++  <class name="std::pair<art::Ptr<anab::FeatureVector<5>>, art::Ptr<recob::Hit>>" />
++
++  <class name="std::vector<art::Ptr<recob::Slice>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::Slice>>>"/>
++  <class name="std::vector<art::Ptr<recob::PFParticle>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::PFParticle>>>"/>
++  <class name="std::vector<art::Ptr<recob::Cluster>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::Cluster>>>"/>
++  <class name="std::vector<art::Ptr<recob::Hit>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::Hit>>>"/>
++  <class name="std::vector<art::Ptr<recob::Track>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::Track>>>"/>
++  <class name="std::vector<art::Ptr<recob::Shower>>"/>
++  <class name="art::Wrapper<std::vector<art::Ptr<recob::Shower>>>"/>
++
++
+ </lcgdict>
+diff --git a/icaruscode/TPC/NuGraph/CMakeLists.txt b/icaruscode/TPC/NuGraph/CMakeLists.txt
+index eaf9d4b2..c0dfd412 100644
+--- a/icaruscode/TPC/NuGraph/CMakeLists.txt
++++ b/icaruscode/TPC/NuGraph/CMakeLists.txt
+@@ -28,6 +28,24 @@ cet_build_plugin(ICARUSNuGraphInference art::EDProducer
+     IMPL_TARGET_VAR ICARUSNuGraphInference_module
+ )
+ 
++cet_build_plugin(ICARUSNuGraphInferenceSonicTriton art::EDProducer
++    LIBRARIES PRIVATE
++    lardataobj::RecoBase
++    larrecodnn::NuGraphBaseTools
++    larrecodnn::ImagePatternAlgs_NuSonic_Triton
++    art::Framework_Core
++    art_plugin_types::tool
++)
++
++cet_build_plugin(ICARUSNuGraphInferenceSonicTritonBatched art::EDProducer
++    LIBRARIES PRIVATE
++    lardataobj::RecoBase
++    larrecodnn::NuGraphBaseTools
++    larrecodnn::ImagePatternAlgs_NuSonic_Triton
++    art::Framework_Core
++    art_plugin_types::tool
++)
++
+ find_path(DELAUNATOR_INC delaunator-header-only.hpp HINTS ENV DELAUNATOR_INC REQUIRED DOC "Header location for delaunator_cpp")
+ target_include_directories(${ICARUSNuGraphInference_module} PRIVATE ${DELAUNATOR_INC})
+ 
+diff --git a/icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc b/icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc
+index a78caf0e..6cf0db38 100644
+--- a/icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc
++++ b/icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc
+@@ -129,8 +129,14 @@ void ICARUSNuGraphInference::produce(art::Event& event) {
+       continue;
+     } else {
+       for (size_t plane = 0; plane < singleIdsmap.size(); plane++) {
+-        idsmap[plane].insert(idsmap[plane].end(), singleIdsmap[plane].begin(), singleIdsmap[plane].end());
++          size_t offset = idsmap[plane].size();
++          for (size_t ih = 0; ih < singleIdsmap[plane].size(); ih++) {
++              idsmap[plane].push_back(offset + ih);
++          }
+       }
++      // for (size_t plane = 0; plane < singleIdsmap.size(); plane++) {
++      //  idsmap[plane].insert(idsmap[plane].end(), singleIdsmap[plane].begin(), singleIdsmap[plane].end());
++      //}
+     }
+ 
+     const vector<int32_t>* spids = nullptr;
+diff --git a/icaruscode/TPC/NuGraph/nugraph_icarus.fcl b/icaruscode/TPC/NuGraph/nugraph_icarus.fcl
+index d843d294..aeac89e4 100644
+--- a/icaruscode/TPC/NuGraph/nugraph_icarus.fcl
++++ b/icaruscode/TPC/NuGraph/nugraph_icarus.fcl
+@@ -27,7 +27,10 @@ NCCSlicesCryoW: @local::NCCSlices
+ NCCSlicesCryoW.PandoraLabel: "pandoraGausCryoW"
+ NCCSlicesCryoW.ClusterLabel: "cluster3DCryoW"
+ 
++#--New Changes--# 
+ NuGraphCryoE: @local::NuGraphLibTorch
++#NuGraphCryoE: @local::ApptainerNuGraphNuSonicTriton
++
+ NuGraphCryoE.LoaderTool.tool_type: "ICARUSNuGraphLoader"
+ NuGraphCryoE.LoaderTool.hitInput: "nuslhitsCryoE"
+ NuGraphCryoE.LoaderTool.spsInput: "nuslhitsCryoE"
+@@ -39,6 +42,7 @@ NuGraphCryoE.devs_u: [ 82.80644 ,  67.60649 , 274.32666, 1.2912455]
+ NuGraphCryoE.devs_v: [ 293.06314,  66.8194  , 322.11386, 1.4249923]
+ NuGraphCryoE.devs_y: [ 307.1943 ,  67.063324, 312.461  , 1.4532351]
+ NuGraphCryoE.modelFileName: "model_mpvmpr_bnb_numu_cos.pt"
++#NuGraphCryoE.TritonConfig.modelName: "nugraph2_icarus_mpvmprbnb"
+ # NuGraphCryoE.debug: true
+ 
+ NuGraphCryoW: @local::NuGraphCryoE
+diff --git a/icaruscode/TPC/NuGraph/testinference_slice_icarus.fcl b/icaruscode/TPC/NuGraph/testinference_slice_icarus.fcl
+index 84ceca64..439eeae3 100644
+--- a/icaruscode/TPC/NuGraph/testinference_slice_icarus.fcl
++++ b/icaruscode/TPC/NuGraph/testinference_slice_icarus.fcl
+@@ -102,7 +102,7 @@ services.BackTrackerService.BackTracker.SimChannelModuleLabel: "daq:simpleSC"
+ ### Parameters and instructions to test the NuSonic inference model (still under development)
+ # in order to setup the triton server locally, please do:
+ # > mrbslp
+-# > setup_tritonservier-nugraph-v0.sh
++# > setup_tritonserver-nugraph-v0.sh
+ # then after the job you can kill the server process with:
+ # > killall -9 /cvmfs/oasis.opensciencegrid.org/mis/apptainer/1.3.2/x86_64/libexec/apptainer/libexec/starter
+ #NuGraphCryoE: @local::ApptainerNuGraphNuSonicTriton

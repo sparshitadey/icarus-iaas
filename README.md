@@ -101,6 +101,7 @@ icarus-iaas/
 │   └── dnnroi/                <- DNN ROI Stage0 FHiCL (local, EAF, NERSC)
 ├── server/                    <- Triton launch scripts, model-repository notes, DNN ROI config
 ├── dictionaries/              <- ROOT dictionary changes for NuGraph products
+├── cpp/                       <- NuGraph2 Sonic Triton modules (V1, V2) and the dev-area diff
 ├── grid/                      <- project.py XML, log extraction helper, DNN ROI XMLs
 ├── wirecell/                  <- DNN ROI WireCell jsonnets (Triton variants)
 ├── analysis/                  <- plotting/log-scan notebooks, DNN ROI extraction kit

@@ -41,14 +41,15 @@ Full real `classes.h` and `classes_def.xml` are in. NuGraph additions marked `<!
 - ⏳ [TO ADD, OPTIONAL] `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
 - ⏳ [DEFERRED] NuGraph runtime/throughput plotting notebook and the batch `log.tar` failure-scan notebook.
 
-## 6. Inference Module .cc   ⏳ [TO ADD]
+## 6. Inference Module .cc -> `cpp/`   ✅ [DONE]
 
-- NuGraph2 modules to add from the dev area: `ICARUSNuGraphInferenceSonicTriton_module.cc` (V1, per-slice loop), `ICARUSNuGraphInferenceSonicTritonBatched_module.cc` (V2, one concatenated call), the `ICARUSNuGraphMultiLoader` index-map change, and any `CMakeLists.txt` edit that registers them (a `git diff` of the dev area is enough).
+- `cpp/icaruscode/TPC/NuGraph/`: the two Sonic Triton modules (V1 per-slice loop, V2 single concatenated call).
+- `cpp/ng2_icaruscode.diff`: the dev-area diff (`CMakeLists.txt`, the multi-slice id-offset change in `ICARUSNuGraphInference_module.cc`, dictionaries, small fcl edits).
 - Linked, not vendored: `larrecodnn/NuGraph/NuGraphInference_module.cc`, `larrecodnn/NuGraph/NuGraphInferenceSonicTriton_module.cc`, `icaruscode/TPC/NuGraph/ICARUSNuGraphInference_module.cc`, and the WCT Triton client for DNN ROI (`wire-cell-toolkit/pytorch/src/{DNNROIFinding,TorchService}.cxx`).
 
-## 7. Multi-slice / Multi-batch   ⏳ [PRESENT but Not Wired]
+## 7. Multi-slice / Multi-batch   ✅ [FILES IN, TESTING ONGOING]
 
-The multi-slice presets (`NCCSlices*`, `NGMultiSlice*`, `ICARUSNuGraphMultiLoader`, `ngfilteredhits*`) already exist in the real fcls, commented out of the paths. The "coming soon" work is enabling and testing them (and the multi-batch config). Add the finalised versions and any new fcls here when tested, and say whether `nugraph_icarus.fcl` holds the 2D normalisation constants.
+The seven multi-slice and batched fcls are in `fcl/nugraph/` (table in `fcl/nugraph/README.md`). Still to do: finish testing them, and record a V1 against V2 timing comparison.
 
 ## 8. Failure Modes   ⏳ [COMING SOON]
 
