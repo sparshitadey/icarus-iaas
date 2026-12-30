@@ -34,8 +34,8 @@ reused unchanged.
 | # | Component | NuGraph reference | DNN ROI equivalent | Lives in |
 |---|-----------|-------------------|----------------|----------|
 | 1 | **Triton model name** | `nugraph2_icarus_mpvmprbnb` | `dnnroi-icarus-plane0`, `dnnroi-icarus-plane1` | server bucket + your fcl |
-| 2 | **`config.pbtxt`** (server) | NuGraph input/output tensor names, shapes, dtypes | `INPUT__0` `[3,H,1024]` -> `OUTPUT__0` `[1,H,1024]`, `max_batch_size: 1` | `server/<model>/config.pbtxt` |
-| 3 | **`model.py` + weights** (server) | NuGraph checkpoint + forward() | TorchScript `model.pt` per plane (libtorch backend, no `model.py`) | `server/<model>/1/` (deployed by model owner) |
+| 2 | **`config.pbtxt`** (server) | NuGraph input/output tensor names, shapes, dtypes | `INPUT__0` `[3,H,1024]` -> `OUTPUT__0` `[1,H,1024]`, `max_batch_size: 1` | `server/models/<model>/config.pbtxt` |
+| 3 | **`model.py` + weights** (server) | NuGraph checkpoint + forward() | TorchScript `model.pt` per plane (libtorch backend, no `model.py`) | `server/models/<model>/1/` (deployed by model owner) |
 | 4 | **Server-side python env** | needed `pynvml` workaround, `FeatureExtension` in `nugraph.util` | libtorch backend: the Triton image must be new enough for the PyTorch that saved the model | server image / models-env |
 | 5 | **Inference module fcl** | `nugraph_icarus_triton*.fcl` sets the module + URL + model name | WireCell `TritonService` in the jsonnet; fcl lists the WireCell plugins and jsonnet | `fcl/dnnroi/`, jsonnet in `ICARUSWireCell/icarus/` |
 | 6 | **Top-level test fcl** | `testinference_slice_icarus_triton*.fcl` (#includes the above) | the Stage0 fcl itself (`stage0-dnnroi-triton*.fcl`) | `fcl/dnnroi/` |

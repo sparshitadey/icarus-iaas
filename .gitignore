@@ -52,5 +52,8 @@ tmp/
 *.pt
 *.ts
 *.graphdef
+# ...except the model files kept in the repository under server/models/<model>/1/
+!server/models/**/model.pt
+!server/models/**/model.graphdef
 .apptainer_cache/
 .apptainer_tmp/

@@ -68,4 +68,4 @@ A write-up of the known DNN ROI failure modes (for example the `DaqDecoderICARUS
 
 ## 11. Repo Hygiene -> `.gitignore`   ✅ [DONE]
 
-Avoids committing ROOT files, logs, tarballs, model weights, containers (`*.sif`), local environments, tokens, and generated outputs.
+Avoids committing ROOT files, logs, tarballs, model weights (apart from those in `server/models/`), containers (`*.sif`), local environments, tokens, and generated outputs.

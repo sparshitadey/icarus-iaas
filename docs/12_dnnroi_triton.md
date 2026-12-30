@@ -70,7 +70,7 @@ models/
   cvn/{config.pbtxt,1/model.graphdef}
 ```
 
-The `cvn` model (TensorFlow graphdef) is served from the same local repository. Model weights (`model.pt`, `model.graphdef`) and `triton.sif` are not stored in this repository.
+The `cvn` model (TensorFlow graphdef) is served from the same local repository. The model files are kept in the repository next to their configs, in `server/models/<model>/1/` (`model.pt` for the two DNN ROI planes, `model.graphdef` for `cvn`); `triton.sif` is not stored.
 
 The configs are in `server/models/`: plane 0 (`max_batch_size: 1`, input `INPUT__0` `[3,1056,1024]`, output `OUTPUT__0` `[1,1056,1024]`), plane 1 (the same with `[3,1400,1024]` and `[1,1400,1024]`) and `cvn`. If "port already in use" appears, look for a stale server with `lsof -i :8001`. If `--nv` finds no GPU files on a node, the models run on CPU instances.
 

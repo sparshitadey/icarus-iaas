@@ -64,7 +64,7 @@ On EAF the models live in the RustFS (S3) model store, `triton-models/<model_nam
 
 ## Config.pbtxt & Model.py -- DEFERRED (on RustFS)
 
-These live in the RustFS model store, not in the local dev area, so they're not in the repo yet.
+These live in the RustFS model store, not in the local dev area, so they're not in the repo yet. In `server/models/nugraph2_icarus_mpvmprbnb/` the `config.pbtxt` goes at the top and `model.py` in `1/`, the same layout as the other models.
 `config_templates/config.pbtxt.template` is a **placeholder based on the WCT DNN ROI
 example** -- it is *not* NuGraph's real tensor spec. When you grab the real
 `config.pbtxt` (and the `model.py`, which is where the GPU-confirmation device prints
