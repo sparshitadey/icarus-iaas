@@ -16,10 +16,9 @@ Legend: ✅ **Done** = real file in repo; ⏳ **Deferred** = waiting on a file o
 
 - ✅ [DONE] `setup_tritonserver-nugraph-v0.sh` (interactive local launch)
 - ✅ [DONE] `setup_tritonserver-nugraph-v0_grid.sh` (grid launch: port-find + URL inject)
-- ✅ [DONE] `server/dnnroi/`: `dnnroi-icarus-plane0/config.pbtxt` and `build_run_apptainer_triton.sh`.
-- ✅ [DONE] plane 0, plane 1 and `cvn` `config.pbtxt` in `server/dnnroi/`.
+- ✅ [DONE] `server/models/`: plane 0, plane 1 and `cvn` `config.pbtxt`; `server/local_triton/`: `build_run_apptainer_triton.sh`.
 - ✅ [DONE] `triton.def` (builds `triton.sif`).
-- ⏳ [DEFERRED -- on RustFS] `nugraph2_icarus_mpvmprbnb/config.pbtxt` and `nugraph2_icarus_mpvmprbnb/1/model.py`, from `triton-models/nugraph2_icarus_mpvmprbnb` in the RustFS console (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>; permission needed). Replaces `config_templates/config.pbtxt.template` (the WCT example, not NuGraph).
+- ⏳ [DEFERRED -- on RustFS] `nugraph2_icarus_mpvmprbnb/config.pbtxt` and `nugraph2_icarus_mpvmprbnb/1/model.py`, from `triton-models/nugraph2_icarus_mpvmprbnb` in the RustFS console (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>; permission needed). Drop them under `server/models/nugraph2_icarus_mpvmprbnb/` (folder and README already in place). Replaces `config_templates/config.pbtxt.template` (the WCT example, not NuGraph).
 - [OPTIONAL] `model_io_contract.json` -- save `curl -s localhost:8000/v2/models/<model>`.
 
 ## 3. Grid -> `grid/`   ✅ [DONE]

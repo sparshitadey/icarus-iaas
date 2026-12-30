@@ -43,9 +43,12 @@ It expects `$FCL` (or `$1`) = the fcl to inject the URL into.
 > apptainer mechanics stay identical. The DNN ROI server is launched differently (`apptainer run`
 > with a models directory); see `docs/12_dnnroi_triton.md`.
 
-## DNN ROI Config
+## Model Configs and Local DNN ROI Server
 
-`dnnroi/` holds the Triton model configs: `dnnroi-icarus-plane0/config.pbtxt` and `dnnroi-icarus-plane1/config.pbtxt` (libtorch backend, `max_batch_size: 1`; the two planes differ only in the input and output row count, 1056 and 1400) and `cvn/config.pbtxt` (TensorFlow graphdef, three 500 x 500 views in, seven outputs). `dnnroi/triton.def` is the Apptainer definition for the local server image (`nvcr.io/nvidia/tritonserver:24.05-py3`, model repository at `/models`, `--strict-model-config=false`); `build_run_apptainer_triton.sh` builds `triton.sif` from it. Launch and readiness checks are in `docs/12_dnnroi_triton.md`.
+- `models/` holds the Triton model configs, one folder per model: `dnnroi-icarus-plane0`, `dnnroi-icarus-plane1`, `cvn` and `nugraph2_icarus_mpvmprbnb` (still to add). See `models/README.md`.
+- `local_triton/triton.def` is the Apptainer definition for the local server image (`nvcr.io/nvidia/tritonserver:24.05-py3`, model repository at `/models`, `--strict-model-config=false`), and `local_triton/build_run_apptainer_triton.sh` builds `triton.sif` from it and starts the server.
+
+Launch and readiness checks are in `docs/12_dnnroi_triton.md`.
 
 ## Model_repository Layout
 
@@ -66,7 +69,7 @@ These live in the RustFS model store, not in the local dev area, so they're not 
 example** -- it is *not* NuGraph's real tensor spec. When you grab the real
 `config.pbtxt` (and the `model.py`, which is where the GPU-confirmation device prints
 were added) from `triton-models/nugraph2_icarus_mpvmprbnb`, drop them under
-`server/nugraph2_icarus_mpvmprbnb/` and we'll document the real tensor contract.
+`server/models/nugraph2_icarus_mpvmprbnb/` and we'll document the real tensor contract.
 
 You can also dump the live model's IO contract for reference:
 ```bash

@@ -99,7 +99,9 @@ icarus-iaas/
 ├── fcl/
 │   ├── nugraph/               <- real NuGraph benchmark FHiCL files
 │   └── dnnroi/                <- DNN ROI Stage0 FHiCL (local, EAF, NERSC)
-├── server/                    <- Triton launch scripts, model-repository notes, DNN ROI config
+├── server/                    <- Triton launch scripts, model configs and local server image
+│   ├── models/                <- config.pbtxt per model: DNN ROI planes 0 and 1, CVN, NuGraph2
+│   └── local_triton/          <- triton.def and the local launcher
 ├── dictionaries/              <- ROOT dictionary changes for NuGraph products
 ├── cpp/                       <- NuGraph2 Sonic Triton modules (V1, V2) and the dev-area diff
 ├── grid/                      <- project.py XML, log extraction helper, DNN ROI XMLs

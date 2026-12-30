@@ -54,7 +54,7 @@ Use `stage0_run2_wcdnn_icarus.fcl` (the data variant, as in `fcl/dnnroi/`) for r
 
 ## Local Triton Server
 
-Launch from a plain host shell on the GPVM, not from inside the SL7 container. `server/dnnroi/build_run_apptainer_triton.sh` builds `triton.sif` from `server/dnnroi/triton.def` (the `tritonserver:24.05-py3` image) and starts the server. Once the image exists, the run step on its own is:
+Launch from a plain host shell on the GPVM, not from inside the SL7 container. `server/local_triton/build_run_apptainer_triton.sh` builds `triton.sif` from `server/local_triton/triton.def` (the `tritonserver:24.05-py3` image) and starts the server. Once the image exists, the run step on its own is:
 
 ```bash
 cd <TRITON_PROJECT>        # contains models/ and triton.sif
@@ -72,7 +72,7 @@ models/
 
 The `cvn` model (TensorFlow graphdef) is served from the same local repository. Model weights (`model.pt`, `model.graphdef`) and `triton.sif` are not stored in this repository.
 
-The configs are in `server/dnnroi/`: plane 0 (`max_batch_size: 1`, input `INPUT__0` `[3,1056,1024]`, output `OUTPUT__0` `[1,1056,1024]`), plane 1 (the same with `[3,1400,1024]` and `[1,1400,1024]`) and `cvn`. If "port already in use" appears, look for a stale server with `lsof -i :8001`. If `--nv` finds no GPU files on a node, the models run on CPU instances.
+The configs are in `server/models/`: plane 0 (`max_batch_size: 1`, input `INPUT__0` `[3,1056,1024]`, output `OUTPUT__0` `[1,1056,1024]`), plane 1 (the same with `[3,1400,1024]` and `[1,1400,1024]`) and `cvn`. If "port already in use" appears, look for a stale server with `lsof -i :8001`. If `--nv` finds no GPU files on a node, the models run on CPU instances.
 
 ## Readiness Check Over a gRPC-only Endpoint
 
