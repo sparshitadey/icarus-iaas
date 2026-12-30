@@ -132,7 +132,7 @@ icarus-iaas/
 | [`docs/07_troubleshooting.md`](docs/07_troubleshooting.md) | Error-code catalogue and high-value diagnostics |
 | [`docs/08_porting_a_new_model.md`](docs/08_porting_a_new_model.md) | General adaptation guide, with NuGraph and DNN ROI side by side |
 | [`docs/09_grep_cheatsheet.md`](docs/09_grep_cheatsheet.md) | Fast grep patterns for logs, FHiCL, and Triton output |
-| [`docs/10_job_submission_cheatsheet.md`](docs/10_job_submission_cheatsheet.md) | Compact `project.py` and `jobsub` command reference |
+| [`docs/10_job_submission_cheatsheet.md`](docs/10_job_submission_cheatsheet.md) | Compact `project.py` and `jobsub` command reference, EL9 submission, building and inspecting the code tarball (`make_tarball.sh`), making the input file list, log backup |
 | [`docs/11_triton_eaf_model_store_cheatsheet.md`](docs/11_triton_eaf_model_store_cheatsheet.md) | EAF, RustFS model store, Triton logs, model locations, and access notes |
 | [`docs/12_dnnroi_triton.md`](docs/12_dnnroi_triton.md) | DNN ROI through Triton: jsonnet/fcl wiring, local, EAF and NERSC endpoints, grid submission, known failures |
 | [`docs/13_dnnroi_results.md`](docs/13_dnnroi_results.md) | DNN ROI scale-test results: CPU vs EAF vs NERSC, failed-call rates, where the time goes |

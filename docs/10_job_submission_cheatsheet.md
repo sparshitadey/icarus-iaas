@@ -1,6 +1,6 @@
 # 10 -- Job Submission Cheatsheet
 
-> A compact copy-paste reference for `project.py`, `jobsub`, held jobs, log extraction, and dashboard checks.
+> A compact copy-paste reference for `project.py`, `jobsub`, building the code tarball (`make_tarball.sh`), making the input file list, held jobs, log extraction, and dashboard checks.
 
 ---
 
@@ -12,6 +12,8 @@ This is the short copy-paste version of `docs/05_grid_submission.md`. Use the lo
 
 | Task | Command Family | Where To Look |
 |---|---|---|
+| Build the code tarball | `make_tarball.sh` | "Build the Code Tarball" below (make it, where it goes, unpack and inspect) |
+| Make the input file list | `find` and `pnfsToXRootD` | "Make the Input File List" below |
 | Submit a stage | `project.py --submit` | XML in `grid/` |
 | Check outputs | `project.py --check` | Stage output directory |
 | Recover failures | `project.py --makeup` | After fixing XML/resources |
@@ -96,45 +98,99 @@ What to remember:
 
 Grid jobs do not see your dev area. They unpack a tarball of it, which the XML names in `<local>`. Any change to a jsonnet, fcl or C++ file reaches the jobs only through a new tarball. 📦
 
-The tarball for the DNN ROI runs was built in the SL7 container, in the dev area, on `icarusbuild02`. The EL9 shell is for submission only.
+The tarball is built in the SL7 container, in the dev area, on `icarusbuild02`. The EL9 shell is for submission only.
+
+### Make It
 
 ```bash
-# 1. Enter the environment and the dev area (the top of the area, where localProducts_* lives, not inside it)
+# 1. Enter the environment and the top of the dev area (where localProducts_* lives, not inside it)
 source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
-cd /exp/icarus/app/users/<USER>/<DEV_AREA>            # e.g. icaruscode-v10_24_00_tar
+cd /exp/icarus/app/users/<USER>/<DEV_AREA>
 source localProducts*/setup
 
 # 2. Reinstall, so edits in srcs/ reach the installed copies the tarball is made from
 cd $MRB_BUILDDIR && mrbsetenv && cd ..
 mrb i -j20 && mrbslp                                 # -j20 on icarusbuild02, smaller on a GPVM
 
-# 3. Make the tarball, from the dev area top
-make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz
+# 3. Make the tarball from the top of the dev area
+make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/<TARBALL_NAME>.tar.gz
 
-# 4. Check size and contents
+# 4. Check that it exists and how big it is (it can take a moment to write)
 ls -lh /pnfs/icarus/resilient/users/<USER>/tarballs/
-tar -tzf /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz \
-  | grep -E "<variant>\.(fcl|jsonnet)"
+```
+
+### Where It Goes
+
+| Point | Why |
+|---|---|
+| `/pnfs/icarus/resilient/users/<USER>/tarballs/` | Resilient dCache is the place for a tarball that many jobs fetch |
+| Name it after the release and what is different (for example `icaruscode-<release>-<variant>.tar.gz`) | You can tell builds apart later |
+| Give every change a new name | The earlier tarball stays usable, and runs from different builds do not get mixed up |
+| Point `<local>` in the XML at it, and give the stage a new `my_version` | The XML reads the path at submission; a new `my_version` keeps the outputs separate |
+| Expect a few hundred MB | Ours were about 290-300 MB (DNN ROI, `v10_24_00`) and about 668 MB (NuGraph, `v10_06_00_04p04`) |
+| Keep a copy in persistent | Tarballs left in resilient have gone missing before (below) |
+
+```bash
+mkdir -p /pnfs/icarus/persistent/users/<USER>/tarballs
+cp /pnfs/icarus/resilient/users/<USER>/tarballs/<TARBALL_NAME>.tar.gz \
+   /pnfs/icarus/persistent/users/<USER>/tarballs/
+# if the original disappears, copy it back the other way
+```
+
+### Unpack and Inspect It
+
+Check what a tarball holds before submitting, and again if a job runs stale code. Always unpack into a scratch directory, never inside your dev area.
+
+```bash
+T=/pnfs/icarus/resilient/users/<USER>/tarballs/<TARBALL_NAME>.tar.gz
+
+tar -tzf $T | head                              # what is at the top
+tar -tzf $T | grep -E "<part of a file name>"   # is the fcl or jsonnet you changed in it?
+tar -tzf $T | wc -l                             # how many entries
+
+# read one file without unpacking anything
+tar -xzOf $T <path from the listing> | less
+
+# or unpack everything somewhere safe
+mkdir -p tarball_unpack && tar -xzf $T -C tarball_unpack
+```
+
+Useful checks: your changed fcl and jsonnet are listed (if not, the fcl was not in the installed fcl area, see the table above); a jsonnet read out of the tarball shows the endpoint the jobs will use (`... | grep -n "url\|use_ssl"`); the size is in the range you expect. Remove the unpacked copy when you are done.
+
+> 💡 `makeStrippedTarball.sh` is an alternative that was noted for making a smaller tarball. It was not used for the DNN ROI runs, and how much smaller it comes out has not been measured here.
+
+## Make the Input File List
+
+The XMLs read the input files from a plain text list, one path per line (`<inputlist>` in the XML), and `project.py` is run from the directory that holds it. One way to make it is to list the files of a dCache dataset directory:
+
+```bash
+find <DATASET_DIRECTORY_IN_PNFS>/ -type f -name "*.root" >& inputfiles.list
 ```
 
 | Point | Why |
 |---|---|
-| Run it from the top of the dev area | The tarball is of the working area (the local release area), so the working directory decides what is packed |
-| Give every change a new tarball name (for example `..._tritonnersc_v2.tar.gz`) | The earlier tarball stays usable, and runs from different builds do not get mixed up |
-| Point `<local>` in the XML at the new file, and give the stage a new `my_version` | The XML reads the path at submission; a new `my_version` keeps the outputs separate |
-| Expect about 290-300 MB for the DNN ROI builds | The NuGraph builds on `v10_06_00_04p04` were about 668 MB |
-| Check that the fcl and the jsonnet you changed are listed in the tarball | If they are missing, the fcl was not in the installed fcl area (see the table above) |
-| Jsonnet content can be read from the tarball | List it with `tar -tzf`, then `tar -xzOf <tarball> <path from the listing> | grep -n "url\|use_ssl"` shows the endpoint the jobs will use |
+| Choose the directory for the data you want to run | It must match the Stage0 fcl you use (data fcl for data, `docs/12`) |
+| Look at the list before submitting: `wc -l inputfiles.list` and `head -3 inputfiles.list` | An empty or wrong list gives jobs with no input or the wrong input |
+| Test with `-S inputfiles.list -n 1` first | See `docs/12`, "Test One File" |
+| Check which list name the XML reads | The DNN ROI XMLs use `inputfiles.list` (`/pnfs` paths) or `inputfiles_xrootd.list` (`root://` URLs, below) |
 
-Resilient dCache is the right place for a tarball that many jobs fetch, but tarballs left there have gone missing before. Keep a copy somewhere longer-lived and copy it back if the original disappears:
+### The XRootD Variant
+
+Jobs at NERSC read the files over XRootD, so that XML points at a list of `root://` URLs. The `pnfsToXRootD` tool converts one `/pnfs` path into its XRootD URL:
 
 ```bash
-mkdir -p /pnfs/icarus/persistent/users/<USER>/tarballs
-cp /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz \
-   /pnfs/icarus/persistent/users/<USER>/tarballs/
+pnfsToXRootD /pnfs/<path to the file>.root
+# root://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/<path to the file>.root
 ```
 
-> 💡 `makeStrippedTarball.sh` is an alternative that was noted for making a smaller tarball. It was not used for the DNN ROI runs, and how much smaller it comes out has not been measured here.
+The `/pnfs/` prefix becomes `root://fndcadoor.fnal.gov:1094/pnfs/fnal.gov/usr/`. To convert a whole list, one way is to run the tool on each line, then check the first lines of the result:
+
+```bash
+while read -r f; do pnfsToXRootD "$f"; done < inputfiles.list > inputfiles_xrootd.list
+head -3 inputfiles_xrootd.list
+```
+
+> 📝 The loop is a suggested way to convert a list, not a recorded command from the original runs.
 
 ## Submit, Check, Retry
 

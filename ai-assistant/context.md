@@ -52,7 +52,7 @@ This repository documents Inference as a Service (IaaS) for ICARUS: running ICAR
 ## Known Gaps (Say So Rather Than Guess)
 
 - The per-node NERSC run depended on a glidein wrapper script (`triton_wrapper.sh`) that is not in this repository. The fcl and jsonnet for it are, but the server start-up is not documented.
-- The input file list (`inputfiles.list`) used by the grid XMLs is not included. `make_tarball.sh` is documented in `docs/10` ("Build the Code Tarball"), but where the script itself is installed from is not.
+- The input file lists used by the grid XMLs are not included. How to generate `inputfiles.list` and convert it with `pnfsToXRootD` is in `docs/10` ("Make the Input File List"); the user chooses the dataset. `make_tarball.sh` is documented in `docs/10` ("Build the Code Tarball"), but where the script itself is installed from is not.
 - The NuGraph `config.pbtxt` and `model.py` (on RustFS) are not in the repository yet.
 - The failure-modes write-up is not written. Known signatures are in `docs/12`. The `DaqDecoderICARUSPMT` missing board configuration failure is listed there; a candidate override (`RequireBoardConfig: false`) was noted but has not been applied or tested.
 - The effect of a failed (skipped) DNN ROI call on the physics output has not been established.

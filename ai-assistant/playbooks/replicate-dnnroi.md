@@ -29,7 +29,7 @@ Guides to read as you go: `docs/12_dnnroi_triton.md` (main), `docs/10_job_submis
    lar -c stage0-dnnroi-tritoneaf.fcl -S inputfiles.list --process-name redo --no-output -n 1
    ```
    Pass: `Connected to Triton at <host>:<port> (TLS=on|off)` and `Events total = 1 passed = 1 failed = 0`. The input must be a real data file.
-6. **Submit one grid job** (`docs/10`, "Submit From Native EL9"): set up LArBatch, get a token, `export EXPERIMENT=icarus`, make sure `<local>` in the XML names your tarball, then `project.py --xml <xml> --stage <stage> --submit` from the directory that holds `inputfiles.list`. XMLs are in `grid/dnnroi/`.
+6. **Submit one grid job** (`docs/10`, "Submit From Native EL9"): set up LArBatch, get a token, `export EXPERIMENT=icarus`, make sure `<local>` in the XML names your tarball (inspect it first, `docs/10`, "Unpack and Inspect It"), then `project.py --xml <xml> --stage <stage> --submit` from the directory that holds `inputfiles.list`. XMLs are in `grid/dnnroi/`.
 7. **Inspect that job's log before scaling:** unpack `log.tar`, grep for `Infer took` (success) and `Infer() failed` (failure). A job can exit 0 with every call failed.
 8. **Scale in waves** with `grid/dnnroi/submit_waves.sh` and summarise with `grid/dnnroi/summarise_triton_run.sh`. Watch the server dashboards listed in `docs/12` while it runs.
 9. **Back up the logs** (`docs/10`, "Back Up log.tar Files") and move to `ai-assistant/playbooks/analyse-a-run.md`.
@@ -47,5 +47,5 @@ Guides to read as you go: `docs/12_dnnroi_triton.md` (main), `docs/10_job_submis
 ## Not Documented Yet
 
 - The glidein wrapper for the per-node Perlmutter run (`triton_wrapper.sh`) is not in the repository.
-- The input file list: ask the user, or a colleague on the DNN ROI team, rather than inventing a list.
+- The input file lists are not in the repository. `docs/10` ("Make the Input File List") shows how to generate `inputfiles.list` and convert it to the XRootD form with `pnfsToXRootD`. Ask the user which dataset to run; it must match the data fcl.
 - Where `make_tarball.sh` is installed from. How to use it is in `docs/10`.
