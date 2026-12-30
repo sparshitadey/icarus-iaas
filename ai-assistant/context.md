@@ -45,14 +45,14 @@ This repository documents Inference as a Service (IaaS) for ICARUS: running ICAR
 - **Data and MC fcls differ:** `stage0_run2_wcdnn_icarus.fcl` is for data; the `_mc` variant is for MC only.
 - **Releases:** DNN ROI work used icaruscode `v10_24_00` (the `OmnibusSigProc::restore_baseline` "empty waveform" bug of `v10_20_09p01` is not seen there). NuGraph used `v10_06_00_01p01`.
 - **EAF model store:** moved from MinIO to RustFS (`s3-eaf.fnal.gov`) on 28 Sep 2026. Only the file store location changed; fcls, endpoints and model names are unchanged. Permission is needed to view, edit or upload models (message or email the EAF contact).
-- **Grid:** submit from native EL9 with the setup in `docs/10`; export `EXPERIMENT=icarus`; `jobsub_rm` needs `-G icarus`; for Perlmutter use `--site=NERSC-Perlmutter-CPU` without `--offsite`; the fcl must sit in `srcs/icaruscode/fcl/reco/Stage0/data/` to be packaged in the tarball.
+- **Grid:** build the code tarball in the SL7 container from the top of the dev area (`docs/10`, "Build the Code Tarball"), then submit from native EL9 with the setup in `docs/10`; export `EXPERIMENT=icarus`; `jobsub_rm` needs `-G icarus`; for Perlmutter use `--site=NERSC-Perlmutter-CPU` without `--offsite`; the fcl must sit in `srcs/icaruscode/fcl/reco/Stage0/data/` to be packaged in the tarball.
 - **Batched NuGraph (V2)** concatenates all slices into one call with per-slice id offsets; it is not PyG mini-batching.
 - **Model layout on the server:** `<model>/config.pbtxt` and `<model>/1/<model file>`. The DNN ROI planes use `model.pt` (libtorch), `cvn` uses `model.graphdef`.
 
 ## Known Gaps (Say So Rather Than Guess)
 
 - The per-node NERSC run depended on a glidein wrapper script (`triton_wrapper.sh`) that is not in this repository. The fcl and jsonnet for it are, but the server start-up is not documented.
-- The input file list (`inputfiles.list`) used by the grid XMLs is not included, and where `make_tarball.sh` comes from is not documented.
+- The input file list (`inputfiles.list`) used by the grid XMLs is not included. `make_tarball.sh` is documented in `docs/10` ("Build the Code Tarball"), but where the script itself is installed from is not.
 - The NuGraph `config.pbtxt` and `model.py` (on RustFS) are not in the repository yet.
 - The failure-modes write-up is not written. Known signatures are in `docs/12`. The `DaqDecoderICARUSPMT` missing board configuration failure is listed there; a candidate override (`RequireBoardConfig: false`) was noted but has not been applied or tested.
 - The effect of a failed (skipped) DNN ROI call on the physics output has not been established.

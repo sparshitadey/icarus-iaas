@@ -20,7 +20,7 @@ Guides to read as you go: `docs/12_dnnroi_triton.md` (main), `docs/10_job_submis
    - jsonnets from `wirecell/icarus/` to `srcs/icaruscode/icaruscode/TPC/ICARUSWireCell/icarus/`
    - fcls from `fcl/dnnroi/` to `srcs/icaruscode/fcl/reco/Stage0/data/`
    - Pick the variant that matches the target (`local`, `eaf`, `nersc`, `nersc-localhost`).
-3. **Build:** `mrb i` (`-j20` on icarusbuild02, a smaller `-j` on a GPVM). Without it `WIRECELL_PATH` still points at the old installed jsonnet.
+3. **Build:** `mrb i` (`-j20` on icarusbuild02, a smaller `-j` on a GPVM). Without it `WIRECELL_PATH` still points at the old installed jsonnet. For grid jobs, then make the code tarball (`docs/10`, "Build the Code Tarball"): from the top of the dev area in the SL7 container, with a new name for every change, and check that your fcl and jsonnet are listed in it.
 4. **Make sure the server has the models.**
    - Local: put `server/models/dnnroi-icarus-plane0` and `dnnroi-icarus-plane1` (each with `config.pbtxt` and `1/model.pt`) in the project's `models/` folder; build and start the server from a plain host shell with `server/local_triton/build_run_apptainer_triton.sh`.
    - EAF or NERSC: the models are already deployed. Check readiness with the `grpcurl` command in `docs/12`; `{"ready": true}` is the pass. An empty `{}` means the server does not have that model loaded; ask the server contact (see the README) to restart or reload.
@@ -29,7 +29,7 @@ Guides to read as you go: `docs/12_dnnroi_triton.md` (main), `docs/10_job_submis
    lar -c stage0-dnnroi-tritoneaf.fcl -S inputfiles.list --process-name redo --no-output -n 1
    ```
    Pass: `Connected to Triton at <host>:<port> (TLS=on|off)` and `Events total = 1 passed = 1 failed = 0`. The input must be a real data file.
-6. **Submit one grid job** (`docs/10`, "Submit From Native EL9"): set up LArBatch, get a token, `export EXPERIMENT=icarus`, build the tarball after `mrb i`, then `project.py --xml <xml> --stage <stage> --submit` from the directory that holds `inputfiles.list`. XMLs are in `grid/dnnroi/`.
+6. **Submit one grid job** (`docs/10`, "Submit From Native EL9"): set up LArBatch, get a token, `export EXPERIMENT=icarus`, make sure `<local>` in the XML names your tarball, then `project.py --xml <xml> --stage <stage> --submit` from the directory that holds `inputfiles.list`. XMLs are in `grid/dnnroi/`.
 7. **Inspect that job's log before scaling:** unpack `log.tar`, grep for `Infer took` (success) and `Infer() failed` (failure). A job can exit 0 with every call failed.
 8. **Scale in waves** with `grid/dnnroi/submit_waves.sh` and summarise with `grid/dnnroi/summarise_triton_run.sh`. Watch the server dashboards listed in `docs/12` while it runs.
 9. **Back up the logs** (`docs/10`, "Back Up log.tar Files") and move to `ai-assistant/playbooks/analyse-a-run.md`.
@@ -47,4 +47,5 @@ Guides to read as you go: `docs/12_dnnroi_triton.md` (main), `docs/10_job_submis
 ## Not Documented Yet
 
 - The glidein wrapper for the per-node Perlmutter run (`triton_wrapper.sh`) is not in the repository.
-- The input file list and the source of `make_tarball.sh`: ask the user, or a colleague on the DNN ROI team, rather than inventing a list.
+- The input file list: ask the user, or a colleague on the DNN ROI team, rather than inventing a list.
+- Where `make_tarball.sh` is installed from. How to use it is in `docs/10`.

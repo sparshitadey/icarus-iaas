@@ -68,7 +68,8 @@ jobsub_rm      --constraint '(JobStatus=?=5) && (Owner=?="<USER>")'  # remove he
 
 > A code tarball is referenced by `<local>` in the XML
 > (`.../tarballs/icaruscode-workingarea-<release>.tar.gz`). Build/refresh that tarball
-> from your dev area whenever your code changes, or the grid runs stale code.
+> from your dev area whenever your code changes, or the grid runs stale code. The steps are
+> in `docs/10_job_submission_cheatsheet.md` ("Build the Code Tarball").
 
 ## The XML, Field by Field
 

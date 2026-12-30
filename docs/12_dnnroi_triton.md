@@ -104,7 +104,7 @@ The extraction script and notebook for the grid logs are in `analysis/notebooks/
 The XMLs and the wave-submission and summary scripts are in `grid/dnnroi/` (`grid/README.md`). Points that mattered in practice:
 
 - The full EL9 submission sequence and the log backup notes are in `docs/10_job_submission_cheatsheet.md`.
-- Make the tarball with `make_tarball.sh` after `mrb i`, and rebuild it if the input list is part of what you changed.
+- Make the tarball with `make_tarball.sh` after `mrb i` (steps and checks in `docs/10`, "Build the Code Tarball"), and rebuild it if the input list is part of what you changed.
 - Run `project.py` from the directory containing `inputfiles.list`.
 - On EL9 nodes, export `EXPERIMENT=icarus` in the live shell, and point `TMPDIR`, `XDG_CACHE_HOME`, `JSTMPDIR` and `JOBSUB_TMPDIR` at a scratch directory if the home quota is small.
 - For Perlmutter use `--site=NERSC-Perlmutter-CPU` and do not add `--offsite`; `jobsub_submit` rejects the two together.

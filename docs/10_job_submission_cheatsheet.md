@@ -67,9 +67,9 @@ export XDG_CACHE_HOME=$TMPDIR
 export JSTMPDIR=$TMPDIR
 export JOBSUB_TMPDIR=$TMPDIR
 
-# 5. Build the code and make the tarball (from the dev area, after mrb i)
-mrb i -j20            # -j20 on icarusbuild02
-make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_tritoneaf.tar.gz
+# 5. The code tarball (built beforehand in the dev area; see "Build the Code Tarball" below)
+#    mrb i -j20            # -j20 on icarusbuild02
+#    make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_tritoneaf.tar.gz
 
 # 6. Submit from the directory that holds the input file list
 cd <DIRECTORY_WITH_inputfiles.list>
@@ -91,6 +91,50 @@ What to remember:
 | Check logs, not only `--check` | A failed inference call does not fail the job (`docs/13`) |
 
 > 💡 Start with one job (`numevents` small), unpack its `log.tar`, and only then raise the job count. The DNN ROI XMLs are in `grid/dnnroi/`.
+
+## Build the Code Tarball
+
+Grid jobs do not see your dev area. They unpack a tarball of it, which the XML names in `<local>`. Any change to a jsonnet, fcl or C++ file reaches the jobs only through a new tarball. 📦
+
+The tarball for the DNN ROI runs was built in the SL7 container, in the dev area, on `icarusbuild02`. The EL9 shell is for submission only.
+
+```bash
+# 1. Enter the environment and the dev area (the top of the area, where localProducts_* lives, not inside it)
+source /cvmfs/icarus.opensciencegrid.org/products/icarus/setup_icarus.sh
+cd /exp/icarus/app/users/<USER>/<DEV_AREA>            # e.g. icaruscode-v10_24_00_tar
+source localProducts*/setup
+
+# 2. Reinstall, so edits in srcs/ reach the installed copies the tarball is made from
+cd $MRB_BUILDDIR && mrbsetenv && cd ..
+mrb i -j20 && mrbslp                                 # -j20 on icarusbuild02, smaller on a GPVM
+
+# 3. Make the tarball, from the dev area top
+make_tarball.sh /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz
+
+# 4. Check size and contents
+ls -lh /pnfs/icarus/resilient/users/<USER>/tarballs/
+tar -tzf /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz \
+  | grep -E "<variant>\.(fcl|jsonnet)"
+```
+
+| Point | Why |
+|---|---|
+| Run it from the top of the dev area | The tarball is of the working area (the local release area), so the working directory decides what is packed |
+| Give every change a new tarball name (for example `..._tritonnersc_v2.tar.gz`) | The earlier tarball stays usable, and runs from different builds do not get mixed up |
+| Point `<local>` in the XML at the new file, and give the stage a new `my_version` | The XML reads the path at submission; a new `my_version` keeps the outputs separate |
+| Expect about 290-300 MB for the DNN ROI builds | The NuGraph builds on `v10_06_00_04p04` were about 668 MB |
+| Check that the fcl and the jsonnet you changed are listed in the tarball | If they are missing, the fcl was not in the installed fcl area (see the table above) |
+| Jsonnet content can be read from the tarball | List it with `tar -tzf`, then `tar -xzOf <tarball> <path from the listing> | grep -n "url\|use_ssl"` shows the endpoint the jobs will use |
+
+Resilient dCache is the right place for a tarball that many jobs fetch, but tarballs left there have gone missing before. Keep a copy somewhere longer-lived and copy it back if the original disappears:
+
+```bash
+mkdir -p /pnfs/icarus/persistent/users/<USER>/tarballs
+cp /pnfs/icarus/resilient/users/<USER>/tarballs/icaruscode-v10_24_00_<variant>.tar.gz \
+   /pnfs/icarus/persistent/users/<USER>/tarballs/
+```
+
+> 💡 `makeStrippedTarball.sh` is an alternative that was noted for making a smaller tarball. It was not used for the DNN ROI runs, and how much smaller it comes out has not been measured here.
 
 ## Submit, Check, Retry
 
