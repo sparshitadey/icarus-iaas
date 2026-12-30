@@ -1,21 +1,20 @@
-# Triton model config for the ICARUS DNN ROI plane 0 network.
-# Model name as served: dnnroi-icarus-plane0
-# Plane 1 (dnnroi-icarus-plane1) uses the same layout with a 1400-row input;
-# copy the file from your model repository rather than editing this one.
 name: "dnnroi-icarus-plane0"
 platform: "pytorch_libtorch"
 max_batch_size: 1
+
 input [
   {
     name: "INPUT__0"
+
     data_type: TYPE_FP32
-    dims: [ 3, 1056, 1024 ]
+    dims: [3, 1056, 1024]
   }
 ]
 output [
   {
     name: "OUTPUT__0"
+
     data_type: TYPE_FP32
-    dims: [ 1, 1056, 1024 ]
+    dims: [1, 1056, 1024]
   }
 ]

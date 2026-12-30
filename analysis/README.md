@@ -13,6 +13,8 @@ plots used to characterise the server's behaviour (`docs/06`).
 
 The kit used for the DNN ROI scale tests (`docs/13`) is in `dnnroi/`:
 
+- `dnnroi/iaas_memcheck.py` -- runs the notebook's loading and timing steps outside Jupyter and prints the peak memory after each step (useful for large `calls.csv` files).
+- `dnnroi/plot_gen.py` -- plots the average time per DNN ROI call by FermiGrid node generation, CPU in the job vs Triton on EAF, from a CSV with `config`, `node_gen`, `jobs`, `per_call_s` and `per_call_s_err` columns.
 - `dnnroi/iaas_extract.py` -- reads each grid job's `log.tar` and writes CSVs (including `fails.csv` for failed inference calls).
 - `dnnroi/iaas_analysis_v2.ipynb` -- builds the tables and plots from those CSVs.
 - `dnnroi/configs_template.txt` -- copy to `configs.txt` and list one run per line (path to the job directories).
