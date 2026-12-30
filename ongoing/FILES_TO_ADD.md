@@ -18,7 +18,7 @@ Legend: ✅ **Done** = real file in repo; ⏳ **Deferred** = waiting on a file o
 - ✅ [DONE] `setup_tritonserver-nugraph-v0_grid.sh` (grid launch: port-find + URL inject)
 - ✅ [DONE] `server/dnnroi/`: `dnnroi-icarus-plane0/config.pbtxt` and `build_run_apptainer_triton.sh`.
 - ✅ [DONE] plane 0, plane 1 and `cvn` `config.pbtxt` in `server/dnnroi/`.
-- ⏳ [TO ADD] `triton.def` (builds `triton.sif`).
+- ✅ [DONE] `triton.def` (builds `triton.sif`).
 - ⏳ [DEFERRED -- on RustFS] `nugraph2_icarus_mpvmprbnb/config.pbtxt` and `nugraph2_icarus_mpvmprbnb/1/model.py`, from `triton-models/nugraph2_icarus_mpvmprbnb` in the RustFS console (<https://s3-eaf.fnal.gov/rustfs/console/auth/login/>; permission needed). Replaces `config_templates/config.pbtxt.template` (the WCT example, not NuGraph).
 - [OPTIONAL] `model_io_contract.json` -- save `curl -s localhost:8000/v2/models/<model>`.
 
@@ -38,7 +38,7 @@ Full real `classes.h` and `classes_def.xml` are in. NuGraph additions marked `<!
 - ✅ [DONE] `analysis/dnnroi/`: `iaas_extract.py`, `iaas_analysis_v2.ipynb`, `configs_template.txt` (the shared template).
 - ⏳ [TO ADD] `transfer_time.ipynb` and `fig_transfer_time.png` (input transfer times; export recipe in `docs/14`), from `IaaS-TritonEAF/analysis/`.
 - ✅ [DONE] `iaas_memcheck.py` and `plot_gen.py`.
-- ⏳ [TO ADD, OPTIONAL] `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
+- ⏳ [OPTIONAL, location not found yet] `triton_metrics_summary.py` (per-minute throughput, queue and compute times from a wrapper metrics log) and the per-node `triton_wrapper.sh`.
 - ⏳ [DEFERRED] NuGraph runtime/throughput plotting notebook and the batch `log.tar` failure-scan notebook.
 
 ## 6. Inference Module .cc -> `cpp/`   ✅ [DONE]

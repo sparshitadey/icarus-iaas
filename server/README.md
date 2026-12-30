@@ -45,7 +45,7 @@ It expects `$FCL` (or `$1`) = the fcl to inject the URL into.
 
 ## DNN ROI Config
 
-`dnnroi/` holds the Triton model configs: `dnnroi-icarus-plane0/config.pbtxt` and `dnnroi-icarus-plane1/config.pbtxt` (libtorch backend, `max_batch_size: 1`; the two planes differ only in the input and output row count, 1056 and 1400) and `cvn/config.pbtxt` (TensorFlow graphdef, three 500 x 500 views in, seven outputs). Launch and readiness checks are in `docs/12_dnnroi_triton.md`.
+`dnnroi/` holds the Triton model configs: `dnnroi-icarus-plane0/config.pbtxt` and `dnnroi-icarus-plane1/config.pbtxt` (libtorch backend, `max_batch_size: 1`; the two planes differ only in the input and output row count, 1056 and 1400) and `cvn/config.pbtxt` (TensorFlow graphdef, three 500 x 500 views in, seven outputs). `dnnroi/triton.def` is the Apptainer definition for the local server image (`nvcr.io/nvidia/tritonserver:24.05-py3`, model repository at `/models`, `--strict-model-config=false`); `build_run_apptainer_triton.sh` builds `triton.sif` from it. Launch and readiness checks are in `docs/12_dnnroi_triton.md`.
 
 ## Model_repository Layout
 

@@ -54,7 +54,7 @@ Use `stage0_run2_wcdnn_icarus.fcl` (the data variant, as in `fcl/dnnroi/`) for r
 
 ## Local Triton Server
 
-Launch from a plain host shell on the GPVM, not from inside the SL7 container. `server/dnnroi/build_run_apptainer_triton.sh` builds `triton.sif` from `triton.def` and starts the server. Once the image exists, the run step on its own is:
+Launch from a plain host shell on the GPVM, not from inside the SL7 container. `server/dnnroi/build_run_apptainer_triton.sh` builds `triton.sif` from `server/dnnroi/triton.def` (the `tritonserver:24.05-py3` image) and starts the server. Once the image exists, the run step on its own is:
 
 ```bash
 cd <TRITON_PROJECT>        # contains models/ and triton.sif

@@ -1,0 +1,14 @@
+BootStrap: docker
+From: nvcr.io/nvidia/tritonserver:24.05-py3
+
+%post
+    echo "Installing extra Python tools (optional)"
+
+%environment
+    export LC_ALL=C
+
+%runscript
+    # Triton PyTorch runtime (TorchScript backend)
+    tritonserver \
+        --model-repository=/models \
+        --strict-model-config=false
